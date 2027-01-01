@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101827">
+<title>Money Engine — Control Centre</title>
+<style>
+:root{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#eef3fb;background:#0b1220}
+*{box-sizing:border-box}body{margin:0;padding:22px;background:linear-gradient(145deg,#0b1220,#111c2e);min-height:100vh}
+main{max-width:1000px;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+h1{font-size:27px;margin:0}.sub{color:#a8b6ca;margin:6px 0 20px;font-size:14px}
+.badge{background:#20344a;color:#a9e6d0;border:1px solid #315a56;border-radius:99px;padding:7px 11px;font-size:12px}
+.notice{background:#18283b;border:1px solid #2b425c;padding:13px 15px;border-radius:13px;color:#c8d5e6;font-size:13px;line-height:1.5;margin:16px 0}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.card{background:#152235;border:1px solid #263a52;border-radius:16px;padding:17px;min-width:0}
+.label{font-size:12px;color:#a8b6ca}.value{font-size:25px;font-weight:700;margin-top:7px}.muted{color:#91a2b9;font-size:12px;margin-top:5px}
+h2{font-size:17px;margin:0 0 14px}.section{margin-top:18px}.agents{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.agent{padding:12px;background:#101b2b;border:1px solid #263a52;border-radius:12px}.agent strong{display:block;font-size:14px}.agent small{color:#9eafc4;display:block;margin-top:4px;line-height:1.4}
+button{border:0;border-radius:10px;padding:10px 13px;background:#8be0bd;color:#10251f;font-weight:700;cursor:pointer}button.secondary{background:#263b55;color:#e7eff9}button.danger{background:#4a2932;color:#ffdce1}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}
+form{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+input,select{width:100%;padding:11px;border-radius:9px;border:1px solid #354b65;background:#0e1928;color:#eef3fb;font:inherit}
+form button{grid-column:1/-1}
+.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:11px 8px;border-bottom:1px solid #293c53}th{color:#9eafc4;font-weight:600}
+.empty{color:#91a2b9;text-align:center;padding:20px}
+footer{color:#8496ad;font-size:11px;margin:18px 2px}
+@media(max-width:650px){body{padding:15px}.grid{grid-template-columns:1fr}.agents{grid-template-columns:1fr}form{grid-template-columns:1fr}form button{grid-column:auto}}
+</style>
+</head>
+<body>
+<main>
+  <div class="top"><div><h1>⚙️ Money Engine</h1><div class="sub">Autonomous income project · Control centre prototype</div></div><span class="badge">PROTOTYPE · NOT CONNECTED TO AI</span></div>
+  <div class="notice"><strong>Honest earnings tracking:</strong> this dashboard does not generate money or show simulated profits. It records opportunities and payments you enter. AI agents and real payment integrations will be connected in later development stages.</div>
+  <div class="grid">
+    <div class="card"><div class="label">Verified earnings</div><div class="value" id="earnings">₦0</div><div class="muted">Only payments you record</div></div>
+    <div class="card"><div class="label">Open opportunities</div><div class="value" id="openCount">0</div><div class="muted">Saved opportunities not marked paid</div></div>
+    <div class="card"><div class="label">Recorded paid tasks</div><div class="value" id="paidCount">0</div><div class="muted">Completed and paid</div></div>
+  </div>
+  <section class="section card">
+    <h2>AI agent control centre</h2>
+    <div class="agents">
+      <div class="agent"><strong>🔎 Opportunity Hunter</strong><small>Will search for legitimate paid tasks and business leads.</small></div>
+      <div class="agent"><strong>🧪 Website Testing</strong><small>Will find testing panels; human testing and feedback may be required.</small></div>
+      <div class="agent"><strong>✍️ Freelance Assistant</strong><small>Will identify suitable jobs and prepare work for your review.</small></div>
+      <div class="agent"><strong>🛍️ Digital Products</strong><small>Will research, create and help list products for sale.</small></div>
+      <div class="agent"><strong>📣 Marketing Assistant</strong><small>Will prepare compliant promotion and customer outreach.</small></div>
+      <div class="agent"><strong>📊 Strategy Manager</strong><small>Will compare results and recommend where to focus effort.</small></div>
+    </div>
+    <div class="actions"><button class="secondary" type="button" onclick="alert('Agents are not connected yet. Next development step: connect an AI model and approved data sources.')">Check agent setup</button></div>
+  </section>
+  <section class="section card">
+    <h2>Add an opportunity</h2>
+    <form id="oppForm">
+      <input id="title" placeholder="Task or opportunity name" required>
+      <input id="source" placeholder="Website / company" required>
+      <input id="amount" type="number" min="0" step="0.01" placeholder="Expected amount (₦)" required>
+      <select id="status"><option>Found</option><option>In progress</option><option>Submitted</option><option>Paid</option><option>Rejected</option></select>
+      <button type="submit">Save opportunity</button>
+    </form>
+  </section>
+  <section class="section card">
+    <h2>Opportunity tracker</h2>
+    <div class="tablewrap"><table><thead><tr><th>Opportunity</th><th>Source</th><th>Amount</th><th>Status</th><th></th></tr></thead><tbody id="rows"><tr><td colspan="5" class="empty">No opportunities added yet.</td></tr></tbody></table></div>
+  </section>
+  <footer>Prototype data is stored in this browser on this device. It is not synced to an account or cloud service. Do not enter passwords, BVN, NIN, bank details or other sensitive information.</footer>
+</main>
+<script>
+const KEY='money-engine-opportunities-v1';
+let items=JSON.parse(localStorage.getItem(KEY)||'[]');
+const naira=n=>'₦'+Number(n||0).toLocaleString('en-NG',{maximumFractionDigits:2});
+function save(){localStorage.setItem(KEY,JSON.stringify(items));render()}
+function render(){
+ const paid=items.filter(x=>x.status==='Paid');
+ document.getElementById('earnings').textContent=naira(paid.reduce((s,x)=>s+Number(x.amount),0));
+ document.getElementById('openCount').textContent=items.filter(x=>x.status!=='Paid'&&x.status!=='Rejected').length;
+ document.getElementById('paidCount').textContent=paid.length;
+ const rows=document.getElementById('rows');
+ if(!items.length){rows.innerHTML='<tr><td colspan="5" class="empty">No opportunities added yet.</td></tr>';return}
+ rows.innerHTML=items.map((x,i)=>`<tr><td>${esc(x.title)}</td><td>${esc(x.source)}</td><td>${naira(x.amount)}</td><td><select aria-label="Update status" onchange="setStatus(${i},this.value)">${['Found','In progress','Submitted','Paid','Rejected'].map(s=>`<option ${x.status===s?'selected':''}>${s}</option>`).join('')}</select></td><td><button class="danger" onclick="removeItem(${i})">Delete</button></td></tr>`).join('');
+}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function setStatus(i,s){items[i].status=s;save()}
+function removeItem(i){items.splice(i,1);save()}
+document.getElementById('oppForm').addEventListener('submit',e=>{e.preventDefault();items.unshift({title:title.value.trim(),source:source.value.trim(),amount:Number(amount.value),status:status.value});e.target.reset();save()});
+render();
+</script>
+</body>
+</html>
