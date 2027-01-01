@@ -1,371 +1,273 @@
-<!-- MONEY ENGINE V10 APPLICATION TRACKER -->
+<!-- MONEY ENGINE V11.0 - EARNINGS & PAYMENT TRACKER -->
+<section id="money-engine-v11" style="max-width:1000px;margin:35px auto;padding:20px;background:#111827;color:#f9fafb;border-radius:16px;font-family:Arial,sans-serif;">
 
-<section id="application-tracker" style="
-  max-width:950px;
-  margin:25px auto;
-  padding:20px;
-  background:#151b2b;
-  color:white;
-  border-radius:15px;
-  font-family:Arial,sans-serif;
-">
+  <h2 style="margin-top:0;">💰 Earnings & Payment Tracker v11.0</h2>
+  <p style="color:#9ca3af;">Track your real earnings, pending payments and withdrawals.</p>
 
-  <h2>📂 Money Engine Application Tracker</h2>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px;margin:20px 0;">
 
-  <p>Save opportunities and monitor your application progress.</p>
-
-  <div style="
-    display:grid;
-    grid-template-columns:repeat(2,1fr);
-    gap:10px;
-    margin:20px 0;
-  ">
-
-    <div class="me-stat">
-      <h3 id="me-total">0</h3>
-      <p>Saved Opportunities</p>
+    <div style="background:#1f2937;padding:15px;border-radius:12px;">
+      <small style="color:#9ca3af;">Pending USD</small>
+      <h2 id="v11PendingUSD">$0.00</h2>
     </div>
 
-    <div class="me-stat">
-      <h3 id="me-applied">0</h3>
-      <p>Applications Submitted</p>
+    <div style="background:#1f2937;padding:15px;border-radius:12px;">
+      <small style="color:#9ca3af;">Received USD</small>
+      <h2 id="v11ReceivedUSD">$0.00</h2>
     </div>
 
-    <div class="me-stat">
-      <h3 id="me-pending">0</h3>
-      <p>Pending</p>
+    <div style="background:#1f2937;padding:15px;border-radius:12px;">
+      <small style="color:#9ca3af;">Withdrawn USD</small>
+      <h2 id="v11WithdrawnUSD">$0.00</h2>
     </div>
 
-    <div class="me-stat">
-      <h3 id="me-accepted">0</h3>
-      <p>Accepted</p>
+    <div style="background:#1f2937;padding:15px;border-radius:12px;">
+      <small style="color:#9ca3af;">Received NGN</small>
+      <h2 id="v11ReceivedNGN">₦0.00</h2>
     </div>
 
   </div>
 
-  <style>
-    #application-tracker .me-stat {
-      background:#253149;
-      padding:12px;
-      border-radius:10px;
-      text-align:center;
-    }
+  <div style="background:#1f2937;padding:18px;border-radius:12px;margin-bottom:20px;">
+    <h3>➕ Record a Payment</h3>
 
-    #application-tracker input,
-    #application-tracker textarea,
-    #application-tracker select {
-      width:100%;
-      padding:12px;
-      margin:7px 0;
-      box-sizing:border-box;
-      border:0;
-      border-radius:7px;
-      font-size:14px;
-    }
+    <label>Opportunity / Job Title</label>
+    <input id="v11Title" placeholder="Example: Website Testing" style="width:100%;box-sizing:border-box;padding:12px;margin:7px 0 14px;border-radius:7px;border:0;">
 
-    #application-tracker button {
-      padding:11px;
-      border:0;
-      border-radius:7px;
-      cursor:pointer;
-      font-weight:bold;
-      margin:5px 3px;
-    }
+    <label>Company / Platform</label>
+    <input id="v11Company" placeholder="Example: uTest" style="width:100%;box-sizing:border-box;padding:12px;margin:7px 0 14px;border-radius:7px;border:0;">
 
-    #application-tracker .me-save {
-      background:#16a34a;
-      color:white;
-      width:100%;
-    }
+    <label>Amount</label>
+    <input id="v11Amount" type="number" min="0.01" step="0.01" placeholder="Enter amount" style="width:100%;box-sizing:border-box;padding:12px;margin:7px 0 14px;border-radius:7px;border:0;">
 
-    #application-tracker .me-delete {
-      background:#dc2626;
-      color:white;
-    }
+    <label>Currency</label>
+    <select id="v11Currency" style="width:100%;box-sizing:border-box;padding:12px;margin:7px 0 14px;border-radius:7px;">
+      <option value="USD">USD ($)</option>
+      <option value="NGN">NGN (₦)</option>
+    </select>
 
-    #application-tracker .me-card {
-      background:#253149;
-      padding:15px;
-      margin:12px 0;
-      border-radius:10px;
-      overflow-wrap:anywhere;
-    }
+    <label>Payment Status</label>
+    <select id="v11Status" style="width:100%;box-sizing:border-box;padding:12px;margin:7px 0 14px;border-radius:7px;">
+      <option value="Pending">Payment Pending</option>
+      <option value="Received">Payment Received</option>
+      <option value="Withdrawn">Withdrawal Completed</option>
+    </select>
 
-    #application-tracker .me-card a {
-      color:#7dd3fc;
-    }
-  </style>
+    <label>Payment Date</label>
+    <input id="v11Date" type="date" style="width:100%;box-sizing:border-box;padding:12px;margin:7px 0 14px;border-radius:7px;">
 
-  <h3>➕ Save an Opportunity</h3>
+    <label>Notes</label>
+    <textarea id="v11Notes" placeholder="Optional payment details..." style="width:100%;box-sizing:border-box;padding:12px;margin:7px 0 14px;border-radius:7px;min-height:65px;"></textarea>
 
-  <input id="me-title" placeholder="Opportunity title">
-
-  <input id="me-company" placeholder="Company or platform">
-
-  <input id="me-payment" placeholder="Advertised payment">
-
-  <input id="me-link" placeholder="Application URL">
-
-  <select id="me-status">
-    <option value="Not Applied">Not Applied</option>
-    <option value="Applied">Applied</option>
-    <option value="Pending">Pending</option>
-    <option value="Accepted">Accepted</option>
-    <option value="Rejected">Rejected</option>
-  </select>
-
-  <textarea id="me-notes"
-    placeholder="Notes, requirements or application details..."
-    rows="4"></textarea>
-
-  <button class="me-save" onclick="meSaveOpportunity()">
-    Save Opportunity
-  </button>
-
-  <h3>🔎 Filter Applications</h3>
-
-  <select id="me-filter" onchange="meRender()">
-    <option value="All">All Opportunities</option>
-    <option value="Not Applied">Not Applied</option>
-    <option value="Applied">Applied</option>
-    <option value="Pending">Pending</option>
-    <option value="Accepted">Accepted</option>
-    <option value="Rejected">Rejected</option>
-  </select>
-
-  <h3>📋 Your Opportunities</h3>
-
-  <div id="me-list">
-    Your saved opportunities will appear here.
+    <button onclick="v11AddPayment()" style="width:100%;padding:14px;background:#16a34a;color:white;border:0;border-radius:8px;font-weight:bold;font-size:16px;">
+      Save Payment Record
+    </button>
   </div>
 
-  <button onclick="meExport()" style="
-    background:#2563eb;
-    color:white;
-    width:100%;
-  ">
-    Export Application History
-  </button>
+  <div style="background:#1f2937;padding:18px;border-radius:12px;">
+    <h3>📊 Payment History</h3>
+
+    <select id="v11Filter" onchange="v11Render()" style="width:100%;padding:12px;border-radius:7px;margin-bottom:15px;">
+      <option value="All">All Payments</option>
+      <option value="Pending">Pending</option>
+      <option value="Received">Received</option>
+      <option value="Withdrawn">Withdrawn</option>
+    </select>
+
+    <div id="v11History"></div>
+
+    <button onclick="v11Export()" style="width:100%;padding:13px;margin-top:15px;background:#2563eb;color:white;border:0;border-radius:8px;font-weight:bold;">
+      📥 Export Payment History
+    </button>
+  </div>
+
+  <p style="font-size:12px;color:#9ca3af;margin-top:15px;">
+    Records are stored in this browser on this device. Export your records regularly as a backup.
+  </p>
 
 </section>
 
 <script>
 (function () {
+  const STORAGE_KEY = "money_engine_v11_payments";
 
-  const STORAGE_KEY = "money_engine_v10_applications";
+  let payments = [];
 
-  function meLoad() {
-    try {
-      const data = JSON.parse(
-        localStorage.getItem(STORAGE_KEY) || "[]"
-      );
-
-      return Array.isArray(data) ? data : [];
-    } catch {
-      return [];
-    }
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+    payments = Array.isArray(saved) ? saved : [];
+  } catch (error) {
+    payments = [];
   }
 
-  function meStore(data) {
-    localStorage.setItem(
-      STORAGE_KEY,
-      JSON.stringify(data)
-    );
+  function save() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(payments));
   }
 
-  function meEscape(value) {
-    return String(value || "").replace(/[&<>"']/g, char => ({
-      "&": "&amp;",
-      "<": "&lt;",
-      ">": "&gt;",
-      '"': "&quot;",
-      "'": "&#039;"
-    })[char]);
+  function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, function (character) {
+      return {
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+      }[character];
+    });
   }
 
-  function meSafeURL(value) {
-    try {
-      const url = new URL(value);
-
-      if (url.protocol === "https:" || url.protocol === "http:") {
-        return url.href;
-      }
-    } catch {}
-
-    return "";
+  function money(amount, currency) {
+    return currency === "USD"
+      ? "$" + Number(amount).toFixed(2)
+      : "₦" + Number(amount).toLocaleString("en-NG", {
+          minimumFractionDigits: 2,
+          maximumFractionDigits: 2
+        });
   }
 
-  window.meSaveOpportunity = function () {
+  window.v11AddPayment = function () {
+    const title = document.getElementById("v11Title").value.trim();
+    const company = document.getElementById("v11Company").value.trim();
+    const amount = Number(document.getElementById("v11Amount").value);
+    const currency = document.getElementById("v11Currency").value;
+    const status = document.getElementById("v11Status").value;
+    const date = document.getElementById("v11Date").value;
+    const notes = document.getElementById("v11Notes").value.trim();
 
-    const title = document.getElementById("me-title").value.trim();
-
-    if (!title) {
-      alert("Please enter an opportunity title.");
+    if (!title || !company || !date || !Number.isFinite(amount) || amount <= 0) {
+      alert("Please enter a job title, company, valid amount and payment date.");
       return;
     }
 
-    const opportunities = meLoad();
-
-    opportunities.unshift({
-      id: Date.now().toString(),
+    payments.unshift({
+      id: Date.now().toString() + Math.random().toString(36).slice(2),
       title,
-      company: document.getElementById("me-company").value.trim(),
-      payment: document.getElementById("me-payment").value.trim(),
-      link: document.getElementById("me-link").value.trim(),
-      status: document.getElementById("me-status").value,
-      notes: document.getElementById("me-notes").value.trim(),
-      created: new Date().toISOString(),
-      updated: new Date().toISOString()
+      company,
+      amount,
+      currency,
+      status,
+      date,
+      notes,
+      createdAt: new Date().toISOString()
     });
 
-    meStore(opportunities);
+    save();
+    v11Render();
 
-    [
-      "me-title",
-      "me-company",
-      "me-payment",
-      "me-link",
-      "me-notes"
-    ].forEach(id => {
-      document.getElementById(id).value = "";
-    });
+    document.getElementById("v11Title").value = "";
+    document.getElementById("v11Company").value = "";
+    document.getElementById("v11Amount").value = "";
+    document.getElementById("v11Notes").value = "";
 
-    document.getElementById("me-status").value = "Not Applied";
-
-    meRender();
-
-    alert("Opportunity saved successfully!");
+    alert("Payment record saved successfully!");
   };
 
-  window.meUpdate = function (id, status) {
+  window.v11UpdateStatus = function (id, status) {
+    const payment = payments.find(item => item.id === id);
+    if (!payment) return;
 
-    const opportunities = meLoad();
+    payment.status = status;
+    payment.updatedAt = new Date().toISOString();
 
-    const item = opportunities.find(o => o.id === id);
-
-    if (!item) return;
-
-    item.status = status;
-    item.updated = new Date().toISOString();
-
-    meStore(opportunities);
-
-    meRender();
+    save();
+    v11Render();
   };
 
-  window.meDelete = function (id) {
+  window.v11DeletePayment = function (id) {
+    if (!confirm("Delete this payment record?")) return;
 
-    if (!confirm("Delete this saved opportunity?")) return;
-
-    const opportunities = meLoad().filter(o => o.id !== id);
-
-    meStore(opportunities);
-
-    meRender();
+    payments = payments.filter(item => item.id !== id);
+    save();
+    v11Render();
   };
 
-  window.meRender = function () {
-
-    const opportunities = meLoad();
-
-    document.getElementById("me-total").textContent =
-      opportunities.length;
-
-    document.getElementById("me-applied").textContent =
-      opportunities.filter(o =>
-        ["Applied", "Pending", "Accepted", "Rejected"].includes(o.status)
-      ).length;
-
-    document.getElementById("me-pending").textContent =
-      opportunities.filter(o => o.status === "Pending").length;
-
-    document.getElementById("me-accepted").textContent =
-      opportunities.filter(o => o.status === "Accepted").length;
-
-    const filter = document.getElementById("me-filter").value;
-
-    const filtered = opportunities.filter(o =>
-      filter === "All" || o.status === filter
-    );
-
-    const list = document.getElementById("me-list");
-
-    if (!filtered.length) {
-      list.textContent = "No opportunities found. Save your first opportunity above!";
-      return;
-    }
-
-    list.innerHTML = filtered.map(o => {
-
-      const safeLink = meSafeURL(o.link);
-
-      return `
-        <div class="me-card">
-
-          <h3>${meEscape(o.title)}</h3>
-
-          <p><strong>Company:</strong> ${meEscape(o.company || "Not specified")}</p>
-
-          <p><strong>Payment:</strong> ${meEscape(o.payment || "Not specified")}</p>
-
-          <p><strong>Status:</strong> ${meEscape(o.status)}</p>
-
-          <p><strong>Saved:</strong> ${new Date(o.created).toLocaleDateString()}</p>
-
-          <p><strong>Notes:</strong><br>${meEscape(o.notes || "No notes")}</p>
-
-          ${safeLink
-            ? `<p><a href="${meEscape(safeLink)}" target="_blank" rel="noopener noreferrer">Open Opportunity</a></p>`
-            : ""}
-
-          <label>Update status:</label>
-
-          <select onchange="meUpdate('${meEscape(o.id)}',this.value)">
-            ${["Not Applied","Applied","Pending","Accepted","Rejected"]
-              .map(s => `<option value="${s}" ${o.status === s ? "selected" : ""}>${s}</option>`)
-              .join("")}
-          </select>
-
-          <button class="me-delete" onclick="meDelete('${meEscape(o.id)}')">
-            Delete
-          </button>
-
-        </div>
-      `;
-
-    }).join("");
-
-  };
-
-  window.meExport = function () {
-
-    const data = meLoad();
-
-    if (!data.length) {
-      alert("There are no applications to export.");
-      return;
-    }
-
-    const blob = new Blob(
-      [JSON.stringify(data, null, 2)],
-      {type: "application/json"}
-    );
-
+  window.v11Export = function () {
+    const data = JSON.stringify(payments, null, 2);
+    const blob = new Blob([data], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
 
-    link.href = URL.createObjectURL(blob);
-    link.download = "Money-Engine-Applications.json";
-
+    link.href = url;
+    link.download = "Money-Engine-Payment-History.json";
     link.click();
 
-    URL.revokeObjectURL(link.href);
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
   };
 
-  meRender();
+  window.v11Render = function () {
+    const total = (currency, status) =>
+      payments
+        .filter(item => item.currency === currency && item.status === status)
+        .reduce((sum, item) => sum + Number(item.amount), 0);
 
+    document.getElementById("v11PendingUSD").textContent =
+      money(total("USD", "Pending"), "USD");
+
+    document.getElementById("v11ReceivedUSD").textContent =
+      money(total("USD", "Received"), "USD");
+
+    document.getElementById("v11WithdrawnUSD").textContent =
+      money(total("USD", "Withdrawn"), "USD");
+
+    document.getElementById("v11ReceivedNGN").textContent =
+      money(total("NGN", "Received"), "NGN");
+
+    const filter = document.getElementById("v11Filter").value;
+
+    const filtered = payments.filter(item =>
+      filter === "All" || item.status === filter
+    );
+
+    const history = document.getElementById("v11History");
+
+    if (!filtered.length) {
+      history.innerHTML =
+        '<p style="color:#9ca3af;text-align:center;padding:20px;">No payment records yet.</p>';
+      return;
+    }
+
+    history.innerHTML = filtered.map(item => `
+      <div style="background:#374151;padding:15px;border-radius:10px;margin-bottom:12px;">
+        <h4 style="margin:0 0 7px;">${escapeHTML(item.title)}</h4>
+
+        <p style="margin:5px 0;color:#d1d5db;">
+          ${escapeHTML(item.company)}
+        </p>
+
+        <h3 style="margin:10px 0;">
+          ${money(item.amount, item.currency)}
+        </h3>
+
+        <p style="font-size:13px;color:#d1d5db;">
+          Date: ${escapeHTML(item.date)}
+        </p>
+
+        <p style="font-size:13px;color:#d1d5db;">
+          Status: <strong>${escapeHTML(item.status)}</strong>
+        </p>
+
+        ${item.notes ? `<p style="font-size:13px;">${escapeHTML(item.notes)}</p>` : ""}
+
+        <label style="font-size:13px;">Update status:</label>
+
+        <select onchange="v11UpdateStatus('${item.id}',this.value)"
+          style="width:100%;padding:9px;margin:7px 0;border-radius:6px;">
+          <option value="Pending" ${item.status === "Pending" ? "selected" : ""}>Payment Pending</option>
+          <option value="Received" ${item.status === "Received" ? "selected" : ""}>Payment Received</option>
+          <option value="Withdrawn" ${item.status === "Withdrawn" ? "selected" : ""}>Withdrawal Completed</option>
+        </select>
+
+        <button onclick="v11DeletePayment('${item.id}')"
+          style="padding:9px 13px;background:#dc2626;color:white;border:0;border-radius:6px;">
+          Delete Record
+        </button>
+      </div>
+    `).join("");
+  };
+
+  v11Render();
 })();
 </script>
-
-<!-- END MONEY ENGINE V10 -->
+<!-- END MONEY ENGINE V11.0 -->
 </body>
 </html>
