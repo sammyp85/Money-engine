@@ -3,12 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Money Engine AI 7.0</title>
+<title>Money Engine AI 8.0</title>
 
 <style>
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
@@ -18,17 +16,18 @@ body {
   font-family: Arial, sans-serif;
 }
 
-header {
+header, .card, .stat {
   background: #172033;
+  border: 1px solid #29364d;
+  border-radius: 13px;
+}
+
+header {
   padding: 22px;
-  border-radius: 16px;
   margin-bottom: 20px;
 }
 
-h1 {
-  color: #50e3a4;
-  margin-top: 0;
-}
+h1, h3 { color: #50e3a4; }
 
 h2 {
   font-size: 19px;
@@ -36,33 +35,23 @@ h2 {
   padding-bottom: 10px;
 }
 
-h3 {
-  color: #50e3a4;
-}
-
-.subtitle {
+.subtitle, .notice {
   color: #b8c2d6;
-  font-size: 14px;
+  font-size: 13px;
+  line-height: 1.6;
 }
 
-#connection {
-  color: #50e3a4;
-  font-size: 14px;
-}
+#connection { color: #50e3a4; }
 
-.stats {
+.stats, .grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 12px;
-  margin-bottom: 25px;
 }
 
-.stat {
-  background: #172033;
-  padding: 17px;
-  border-radius: 12px;
-  border: 1px solid #29364d;
-}
+.grid { grid-template-columns: 1fr; }
+
+.stat, .card { padding: 16px; }
 
 .stat strong {
   display: block;
@@ -71,87 +60,45 @@ h3 {
   margin-top: 8px;
 }
 
-.stat span {
-  font-size: 12px;
+.stat span, .card p {
   color: #b8c2d6;
-}
-
-section {
-  margin-bottom: 28px;
-}
-
-.grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 13px;
-}
-
-.card {
-  background: #172033;
-  padding: 17px;
-  border-radius: 13px;
-  border: 1px solid #29364d;
-}
-
-.card p {
-  color: #c5cede;
   font-size: 13px;
-  line-height: 1.6;
-  overflow-wrap: anywhere;
 }
+
+.card p { line-height: 1.5; }
 
 .badge {
   display: inline-block;
   background: #263852;
   color: #50e3a4;
-  padding: 6px 9px;
+  padding: 6px 8px;
   border-radius: 6px;
   font-size: 11px;
-  margin: 3px 3px 3px 0;
+  margin: 3px;
 }
 
-.warning {
-  color: #ffb86c;
-}
+.warning { color: #ffb86c !important; }
 
-.score {
-  color: #50e3a4;
-  font-weight: bold;
-}
-
-.card a {
+.card a, button {
   display: inline-block;
   background: #50e3a4;
   color: #07140e;
   text-decoration: none;
   padding: 11px 14px;
   border-radius: 8px;
-  margin-top: 10px;
+  font-weight: bold;
   font-size: 13px;
-  font-weight: bold;
-}
-
-button {
-  background: #50e3a4;
-  color: #07140e;
   border: none;
-  border-radius: 8px;
-  padding: 12px 18px;
-  font-weight: bold;
   margin-top: 10px;
 }
 
-.notice {
-  color: #aebbd0;
-  font-size: 12px;
-  line-height: 1.6;
-}
+section { margin-bottom: 28px; }
 
 footer {
-  color: #8996aa;
   text-align: center;
+  color: #8996aa;
   font-size: 12px;
-  padding: 25px 5px;
+  padding: 20px;
 }
 </style>
 </head>
@@ -160,281 +107,206 @@ footer {
 
 <header>
   <h1>Money Engine AI ⚡</h1>
-  <p class="subtitle">Your intelligent online income opportunity hub.</p>
-  <p id="connection">Connecting to backend...</p>
+  <p class="subtitle">Your intelligent online income hub.</p>
+  <p id="connection">Connecting...</p>
   <button onclick="loadDashboard()">Refresh Dashboard</button>
 </header>
 
 <section>
-  <h2>📊 Opportunity Statistics</h2>
-
-  <div class="stats">
-    <div class="stat">
-      <span>Total Opportunities</span>
-      <strong id="total">--</strong>
-    </div>
-
-    <div class="stat">
-      <span>USD Advertised</span>
-      <strong id="usd">--</strong>
-    </div>
-
-    <div class="stat">
-      <span>Potential Nigeria Matches</span>
-      <strong id="nigeria">--</strong>
-    </div>
-
-    <div class="stat">
-      <span>High Priority</span>
-      <strong id="priority">--</strong>
-    </div>
+<h2>📊 Opportunity Statistics</h2>
+<div class="stats">
+  <div class="stat">
+    <span>Total Opportunities</span>
+    <strong id="total">--</strong>
   </div>
+  <div class="stat">
+    <span>USD Advertised</span>
+    <strong id="usd">--</strong>
+  </div>
+  <div class="stat">
+    <span>Potential Nigeria Matches</span>
+    <strong id="nigeria">--</strong>
+  </div>
+  <div class="stat">
+    <span>High Priority</span>
+    <strong id="priority">--</strong>
+  </div>
+</div>
 </section>
 
 <section>
-  <h2>🌍 Opportunity Hunter</h2>
-  <p class="notice">
-    Opportunities collected from connected remote job feeds.
-    Scores are automated estimates, not guarantees.
-  </p>
-
-  <div id="opportunities" class="grid">
-    <div class="card">Loading opportunities...</div>
-  </div>
+<h2>🌍 Opportunity Hunter</h2>
+<p class="notice">Remote jobs ranked by our opportunity filter.</p>
+<div id="opportunities" class="grid">Loading...</div>
 </section>
 
 <section>
-  <h2>🧪 Website & App Testing</h2>
-
-  <div id="testing" class="grid">
-    <div class="card">Loading testing platforms...</div>
-  </div>
+<h2>🧪 Website & App Testing</h2>
+<div id="testing" class="grid">Loading...</div>
 </section>
 
 <section>
-  <h2>💼 Freelance Platforms</h2>
+<h2>🔬 Research Hunter</h2>
+<p class="notice">
+Research studies, surveys and product testing platforms.
+</p>
+<div id="research" class="grid">Loading...</div>
+</section>
 
-  <div id="freelance" class="grid">
-    <div class="card">Loading freelance platforms...</div>
-  </div>
+<section>
+<h2>💼 Freelance Platforms</h2>
+<div id="freelance" class="grid">Loading...</div>
 </section>
 
 <footer>
-  MONEY ENGINE AI · VERSION 7.0
-  <br><br>
-  Opportunities are not guaranteed income. Verify eligibility,
-  availability and payment terms before applying.
+MONEY ENGINE AI · VERSION 8.0
+<br><br>
+Verify eligibility and payment terms before completing any task.
 </footer>
 
 <script>
 const API = "https://money-engine-ai.spoowola.workers.dev";
 
-function element(id) {
+function el(id) {
   return document.getElementById(id);
 }
 
-function safe(value, fallback = "Not provided") {
-  return value === undefined || value === null || value === ""
-    ? fallback
-    : String(value);
+function addText(parent, tag, value, className) {
+  const node = document.createElement(tag);
+  node.textContent = value || "Not provided";
+  if (className) node.className = className;
+  parent.appendChild(node);
+  return node;
 }
 
-function createBadge(text, warning = false) {
-  const badge = document.createElement("span");
-  badge.className = "badge" + (warning ? " warning" : "");
-  badge.textContent = text;
-  return badge;
-}
-
-function createLink(url, label = "View Opportunity") {
-  if (!url) return null;
-
+function addLink(parent, url, label) {
   try {
     const parsed = new URL(url);
-
-    if (!["https:", "http:"].includes(parsed.protocol)) {
-      return null;
-    }
+    if (!["https:", "http:"].includes(parsed.protocol)) return;
 
     const link = document.createElement("a");
     link.href = parsed.href;
     link.target = "_blank";
     link.rel = "noopener noreferrer";
     link.textContent = label;
-
-    return link;
-  } catch {
-    return null;
-  }
+    parent.appendChild(link);
+  } catch {}
 }
 
-function showMessage(container, message) {
+function makeCard(title, details, link, label) {
   const card = document.createElement("div");
   card.className = "card";
-  card.textContent = message;
-  container.replaceChildren(card);
-}
 
-function displayOpportunities(data) {
-  const container = element("opportunities");
-  container.replaceChildren();
+  addText(card, "h3", title);
 
-  const jobs = Array.isArray(data.opportunities)
-    ? data.opportunities
-    : [];
-
-  element("total").textContent = safe(data.total_found, jobs.length);
-  element("usd").textContent = safe(data.usd_advertised_count, 0);
-  element("nigeria").textContent = safe(data.nigeria_priority_count, 0);
-  element("priority").textContent = safe(data.high_priority_count, 0);
-
-  if (!jobs.length) {
-    showMessage(container, "No opportunities were returned. Try refreshing later.");
-    return;
-  }
-
-  jobs.forEach(job => {
-    const card = document.createElement("div");
-    card.className = "card";
-
-    const title = document.createElement("h3");
-    title.textContent = safe(job.title, "Untitled opportunity");
-
-    const company = document.createElement("p");
-    company.textContent = "Company: " + safe(job.company);
-
-    const location = document.createElement("p");
-    location.textContent = "Location: " + safe(job.location);
-
-    const salary = document.createElement("p");
-    salary.textContent = "Advertised pay: " + safe(job.salary);
-
-    const score = document.createElement("p");
-    score.className = "score";
-    score.textContent = "Opportunity score: " + safe(job.score, 0) + "/100";
-
-    card.append(title, company, location, salary, score);
-
-    card.appendChild(createBadge(safe(job.category)));
-
-    card.appendChild(
-      createBadge(
-        "Nigeria: " + safe(job.nigeria_eligibility, "Unverified"),
-        job.nigeria_eligibility !== "Potentially open to Nigeria"
-      )
-    );
-
-    card.appendChild(
-      createBadge(
-        job.usd_advertised ? "USD advertised" : "USD not confirmed",
-        !job.usd_advertised
-      )
-    );
-
-    card.appendChild(
-      createBadge("Priority: " + safe(job.priority, "Standard"))
-    );
-
-    if (Array.isArray(job.risk_flags) && job.risk_flags.length) {
-      const warning = document.createElement("p");
-      warning.className = "warning";
-      warning.textContent =
-        "⚠️ Risk indicators: " + job.risk_flags.join(", ");
-      card.appendChild(warning);
+  details.forEach(detail => {
+    if (detail.value !== undefined && detail.value !== null) {
+      addText(
+        card,
+        "p",
+        detail.value,
+        detail.warning ? "warning" : ""
+      );
     }
-
-    const link = createLink(job.url, "View & Apply");
-    if (link) card.appendChild(link);
-
-    container.appendChild(card);
   });
+
+  if (link) addLink(card, link, label || "Visit Platform");
+
+  return card;
 }
 
-function displayPlatforms(data, containerId) {
-  const container = element(containerId);
-  container.replaceChildren();
-
-  const platforms = Array.isArray(data.platforms)
-    ? data.platforms
-    : [];
-
-  if (!platforms.length) {
-    showMessage(container, "No platforms returned.");
-    return;
-  }
-
-  platforms.forEach(platform => {
-    const card = document.createElement("div");
-    card.className = "card";
-
-    const title = document.createElement("h3");
-    title.textContent = safe(platform.name);
-
-    const category = document.createElement("p");
-    category.textContent = "Category: " + safe(platform.category);
-
-    const payment = document.createElement("p");
-    payment.textContent = "Payment: " + safe(platform.payment);
-
-    const currency = document.createElement("p");
-    currency.textContent = "Currency: " + safe(platform.currency);
-
-    const eligibility = document.createElement("p");
-    eligibility.textContent =
-      "Eligibility: " + safe(platform.eligibility);
-
-    card.append(
-      title,
-      category,
-      payment,
-      currency,
-      eligibility
-    );
-
-    const link = createLink(
-      platform.signup || platform.website,
-      "Visit Platform"
-    );
-
-    if (link) card.appendChild(link);
-
-    container.appendChild(card);
-  });
-}
-
-async function getData(endpoint) {
+async function get(endpoint) {
   const response = await fetch(API + endpoint);
-
-  if (!response.ok) {
-    throw new Error("Endpoint unavailable: " + endpoint);
-  }
-
+  if (!response.ok) throw new Error(endpoint + " failed");
   return response.json();
 }
 
+function displayOpportunities(data) {
+  const container = el("opportunities");
+  container.replaceChildren();
+
+  el("total").textContent = data.total_found ?? 0;
+  el("usd").textContent = data.usd_advertised_count ?? 0;
+  el("nigeria").textContent = data.nigeria_priority_count ?? 0;
+  el("priority").textContent = data.high_priority_count ?? 0;
+
+  (data.opportunities || []).forEach(job => {
+    const card = document.createElement("div");
+    card.className = "card";
+
+    addText(card, "h3", job.title);
+    addText(card, "p", "Company: " + (job.company || "Not specified"));
+    addText(card, "p", "Location: " + (job.location || "Not specified"));
+    addText(card, "p", "Advertised pay: " + (job.salary || "Not disclosed"));
+
+    addText(card, "p", "Score: " + (job.score ?? 0) + "/100");
+
+    addText(card, "span", job.category || "Remote Work", "badge");
+    addText(card, "span", "Nigeria: " + (job.nigeria_eligibility || "Unverified"), "badge");
+    addText(card, "span", job.usd_advertised ? "USD advertised" : "USD unconfirmed", "badge");
+
+    if (job.risk_flags?.length) {
+      addText(card, "p", "⚠️ Risk indicators: " + job.risk_flags.join(", "), "warning");
+    }
+
+    addLink(card, job.url, "View Opportunity");
+    container.appendChild(card);
+  });
+
+  if (!data.opportunities?.length) {
+    addText(container, "p", "No opportunities currently returned.");
+  }
+}
+
+function displayPlatforms(data, containerId) {
+  const container = el(containerId);
+  container.replaceChildren();
+
+  (data.platforms || []).forEach(platform => {
+    container.appendChild(makeCard(
+      platform.name,
+      [
+        {value: "Category: " + (platform.category || "Not specified")},
+        {value: "Payment: " + (platform.payment || "Check platform")},
+        {value: "Currency: " + (platform.currency || "Unverified")},
+        {value: "Eligibility: " + (platform.eligibility || "Check platform")},
+        {value: "Device: " + (platform.device || "Check requirements")},
+        {value: "Advertised reward: " + (platform.advertised_reward || "Not specified")}
+      ],
+      platform.signup || platform.website,
+      "Visit / Register"
+    ));
+  });
+
+  if (!data.platforms?.length) {
+    addText(container, "p", "No platforms returned.");
+  }
+}
+
 async function loadDashboard() {
-  element("connection").textContent = "Checking backend...";
+  el("connection").textContent = "Connecting to backend...";
 
   try {
-    const [root, opportunities, testing, freelance] =
+    const [root, opportunities, testing, research, freelance] =
       await Promise.all([
-        getData("/"),
-        getData("/opportunities"),
-        getData("/testing"),
-        getData("/freelance")
+        get("/"),
+        get("/opportunities"),
+        get("/testing"),
+        get("/research"),
+        get("/freelance")
       ]);
 
-    element("connection").textContent =
-      "● Backend online · Version " + safe(root.version);
+    el("connection").textContent =
+      "● Backend online · Version " + root.version;
 
     displayOpportunities(opportunities);
     displayPlatforms(testing, "testing");
+    displayPlatforms(research, "research");
     displayPlatforms(freelance, "freelance");
 
   } catch (error) {
-    element("connection").textContent =
+    el("connection").textContent =
       "Connection problem. Please refresh.";
-
     console.error(error);
   }
 }
