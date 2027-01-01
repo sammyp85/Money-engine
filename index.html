@@ -1,121 +1,371 @@
-<!-- MONEY ENGINE V9 AI ANALYST -->
-<section id="money-ai-panel" style="
-  margin:20px auto;
+<!-- MONEY ENGINE V10 APPLICATION TRACKER -->
+
+<section id="application-tracker" style="
+  max-width:950px;
+  margin:25px auto;
   padding:20px;
-  max-width:900px;
   background:#151b2b;
   color:white;
-  border-radius:14px;
+  border-radius:15px;
   font-family:Arial,sans-serif;
 ">
-  <h2>🤖 Money Engine AI Analyst</h2>
 
-  <p>Submit an online opportunity and let AI analyse it.</p>
+  <h2>📂 Money Engine Application Tracker</h2>
 
-  <input id="ai-title"
-    placeholder="Opportunity title"
-    style="width:100%;padding:12px;margin:8px 0;box-sizing:border-box;">
+  <p>Save opportunities and monitor your application progress.</p>
 
-  <input id="ai-company"
-    placeholder="Company name"
-    style="width:100%;padding:12px;margin:8px 0;box-sizing:border-box;">
+  <div style="
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:10px;
+    margin:20px 0;
+  ">
 
-  <input id="ai-location"
-    placeholder="Location or eligibility"
-    style="width:100%;padding:12px;margin:8px 0;box-sizing:border-box;">
+    <div class="me-stat">
+      <h3 id="me-total">0</h3>
+      <p>Saved Opportunities</p>
+    </div>
 
-  <input id="ai-salary"
-    placeholder="Advertised payment"
-    style="width:100%;padding:12px;margin:8px 0;box-sizing:border-box;">
+    <div class="me-stat">
+      <h3 id="me-applied">0</h3>
+      <p>Applications Submitted</p>
+    </div>
 
-  <input id="ai-link"
-    placeholder="Opportunity link (optional)"
-    style="width:100%;padding:12px;margin:8px 0;box-sizing:border-box;">
+    <div class="me-stat">
+      <h3 id="me-pending">0</h3>
+      <p>Pending</p>
+    </div>
 
-  <textarea id="ai-description"
-    placeholder="Paste the opportunity description here..."
-    style="width:100%;height:130px;padding:12px;margin:8px 0;box-sizing:border-box;"></textarea>
+    <div class="me-stat">
+      <h3 id="me-accepted">0</h3>
+      <p>Accepted</p>
+    </div>
 
-  <button id="ai-analyse-button" onclick="analyseMoneyOpportunity()"
-    style="
+  </div>
+
+  <style>
+    #application-tracker .me-stat {
+      background:#253149;
+      padding:12px;
+      border-radius:10px;
+      text-align:center;
+    }
+
+    #application-tracker input,
+    #application-tracker textarea,
+    #application-tracker select {
       width:100%;
-      padding:14px;
+      padding:12px;
+      margin:7px 0;
+      box-sizing:border-box;
+      border:0;
+      border-radius:7px;
+      font-size:14px;
+    }
+
+    #application-tracker button {
+      padding:11px;
+      border:0;
+      border-radius:7px;
+      cursor:pointer;
+      font-weight:bold;
+      margin:5px 3px;
+    }
+
+    #application-tracker .me-save {
       background:#16a34a;
       color:white;
-      border:0;
-      border-radius:8px;
-      font-size:16px;
-      font-weight:bold;
-    ">
-    Analyse Opportunity
+      width:100%;
+    }
+
+    #application-tracker .me-delete {
+      background:#dc2626;
+      color:white;
+    }
+
+    #application-tracker .me-card {
+      background:#253149;
+      padding:15px;
+      margin:12px 0;
+      border-radius:10px;
+      overflow-wrap:anywhere;
+    }
+
+    #application-tracker .me-card a {
+      color:#7dd3fc;
+    }
+  </style>
+
+  <h3>➕ Save an Opportunity</h3>
+
+  <input id="me-title" placeholder="Opportunity title">
+
+  <input id="me-company" placeholder="Company or platform">
+
+  <input id="me-payment" placeholder="Advertised payment">
+
+  <input id="me-link" placeholder="Application URL">
+
+  <select id="me-status">
+    <option value="Not Applied">Not Applied</option>
+    <option value="Applied">Applied</option>
+    <option value="Pending">Pending</option>
+    <option value="Accepted">Accepted</option>
+    <option value="Rejected">Rejected</option>
+  </select>
+
+  <textarea id="me-notes"
+    placeholder="Notes, requirements or application details..."
+    rows="4"></textarea>
+
+  <button class="me-save" onclick="meSaveOpportunity()">
+    Save Opportunity
   </button>
 
-  <div id="ai-result" style="
-    margin-top:18px;
-    padding:14px;
-    background:#202a3e;
-    border-radius:8px;
-    white-space:pre-wrap;
-    overflow-wrap:anywhere;
-  ">
-    Your AI analysis will appear here.
+  <h3>🔎 Filter Applications</h3>
+
+  <select id="me-filter" onchange="meRender()">
+    <option value="All">All Opportunities</option>
+    <option value="Not Applied">Not Applied</option>
+    <option value="Applied">Applied</option>
+    <option value="Pending">Pending</option>
+    <option value="Accepted">Accepted</option>
+    <option value="Rejected">Rejected</option>
+  </select>
+
+  <h3>📋 Your Opportunities</h3>
+
+  <div id="me-list">
+    Your saved opportunities will appear here.
   </div>
+
+  <button onclick="meExport()" style="
+    background:#2563eb;
+    color:white;
+    width:100%;
+  ">
+    Export Application History
+  </button>
+
 </section>
 
 <script>
-async function analyseMoneyOpportunity() {
-  const button = document.getElementById("ai-analyse-button");
-  const result = document.getElementById("ai-result");
+(function () {
 
-  const opportunity = {
-    title: document.getElementById("ai-title").value.trim(),
-    company: document.getElementById("ai-company").value.trim(),
-    location: document.getElementById("ai-location").value.trim(),
-    salary: document.getElementById("ai-salary").value.trim(),
-    url: document.getElementById("ai-link").value.trim(),
-    description: document.getElementById("ai-description").value.trim(),
-    source: "Money Engine Dashboard"
-  };
+  const STORAGE_KEY = "money_engine_v10_applications";
 
-  if (!opportunity.title && !opportunity.description) {
-    result.textContent = "Please enter an opportunity title or description.";
-    return;
+  function meLoad() {
+    try {
+      const data = JSON.parse(
+        localStorage.getItem(STORAGE_KEY) || "[]"
+      );
+
+      return Array.isArray(data) ? data : [];
+    } catch {
+      return [];
+    }
   }
 
-  button.disabled = true;
-  button.textContent = "AI is analysing...";
-  result.textContent = "Please wait while Money Engine analyses this opportunity.";
-
-  try {
-    const response = await fetch(
-      "https://money-engine-ai.spoowola.workers.dev/analyze",
-      {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json"
-        },
-        body: JSON.stringify(opportunity)
-      }
+  function meStore(data) {
+    localStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify(data)
     );
+  }
 
-    const data = await response.json();
+  function meEscape(value) {
+    return String(value || "").replace(/[&<>"']/g, char => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#039;"
+    })[char]);
+  }
 
-    if (!response.ok) {
-      throw new Error(data.error || "Analysis request failed.");
+  function meSafeURL(value) {
+    try {
+      const url = new URL(value);
+
+      if (url.protocol === "https:" || url.protocol === "http:") {
+        return url.href;
+      }
+    } catch {}
+
+    return "";
+  }
+
+  window.meSaveOpportunity = function () {
+
+    const title = document.getElementById("me-title").value.trim();
+
+    if (!title) {
+      alert("Please enter an opportunity title.");
+      return;
     }
 
-    result.textContent =
-      typeof data.result.analysis === "string"
-        ? data.result.analysis
-        : JSON.stringify(data.result.analysis, null, 2);
+    const opportunities = meLoad();
 
-  } catch (error) {
-    result.textContent = "Analysis error: " + error.message;
-  } finally {
-    button.disabled = false;
-    button.textContent = "Analyse Opportunity";
-  }
-}
+    opportunities.unshift({
+      id: Date.now().toString(),
+      title,
+      company: document.getElementById("me-company").value.trim(),
+      payment: document.getElementById("me-payment").value.trim(),
+      link: document.getElementById("me-link").value.trim(),
+      status: document.getElementById("me-status").value,
+      notes: document.getElementById("me-notes").value.trim(),
+      created: new Date().toISOString(),
+      updated: new Date().toISOString()
+    });
+
+    meStore(opportunities);
+
+    [
+      "me-title",
+      "me-company",
+      "me-payment",
+      "me-link",
+      "me-notes"
+    ].forEach(id => {
+      document.getElementById(id).value = "";
+    });
+
+    document.getElementById("me-status").value = "Not Applied";
+
+    meRender();
+
+    alert("Opportunity saved successfully!");
+  };
+
+  window.meUpdate = function (id, status) {
+
+    const opportunities = meLoad();
+
+    const item = opportunities.find(o => o.id === id);
+
+    if (!item) return;
+
+    item.status = status;
+    item.updated = new Date().toISOString();
+
+    meStore(opportunities);
+
+    meRender();
+  };
+
+  window.meDelete = function (id) {
+
+    if (!confirm("Delete this saved opportunity?")) return;
+
+    const opportunities = meLoad().filter(o => o.id !== id);
+
+    meStore(opportunities);
+
+    meRender();
+  };
+
+  window.meRender = function () {
+
+    const opportunities = meLoad();
+
+    document.getElementById("me-total").textContent =
+      opportunities.length;
+
+    document.getElementById("me-applied").textContent =
+      opportunities.filter(o =>
+        ["Applied", "Pending", "Accepted", "Rejected"].includes(o.status)
+      ).length;
+
+    document.getElementById("me-pending").textContent =
+      opportunities.filter(o => o.status === "Pending").length;
+
+    document.getElementById("me-accepted").textContent =
+      opportunities.filter(o => o.status === "Accepted").length;
+
+    const filter = document.getElementById("me-filter").value;
+
+    const filtered = opportunities.filter(o =>
+      filter === "All" || o.status === filter
+    );
+
+    const list = document.getElementById("me-list");
+
+    if (!filtered.length) {
+      list.textContent = "No opportunities found. Save your first opportunity above!";
+      return;
+    }
+
+    list.innerHTML = filtered.map(o => {
+
+      const safeLink = meSafeURL(o.link);
+
+      return `
+        <div class="me-card">
+
+          <h3>${meEscape(o.title)}</h3>
+
+          <p><strong>Company:</strong> ${meEscape(o.company || "Not specified")}</p>
+
+          <p><strong>Payment:</strong> ${meEscape(o.payment || "Not specified")}</p>
+
+          <p><strong>Status:</strong> ${meEscape(o.status)}</p>
+
+          <p><strong>Saved:</strong> ${new Date(o.created).toLocaleDateString()}</p>
+
+          <p><strong>Notes:</strong><br>${meEscape(o.notes || "No notes")}</p>
+
+          ${safeLink
+            ? `<p><a href="${meEscape(safeLink)}" target="_blank" rel="noopener noreferrer">Open Opportunity</a></p>`
+            : ""}
+
+          <label>Update status:</label>
+
+          <select onchange="meUpdate('${meEscape(o.id)}',this.value)">
+            ${["Not Applied","Applied","Pending","Accepted","Rejected"]
+              .map(s => `<option value="${s}" ${o.status === s ? "selected" : ""}>${s}</option>`)
+              .join("")}
+          </select>
+
+          <button class="me-delete" onclick="meDelete('${meEscape(o.id)}')">
+            Delete
+          </button>
+
+        </div>
+      `;
+
+    }).join("");
+
+  };
+
+  window.meExport = function () {
+
+    const data = meLoad();
+
+    if (!data.length) {
+      alert("There are no applications to export.");
+      return;
+    }
+
+    const blob = new Blob(
+      [JSON.stringify(data, null, 2)],
+      {type: "application/json"}
+    );
+
+    const link = document.createElement("a");
+
+    link.href = URL.createObjectURL(blob);
+    link.download = "Money-Engine-Applications.json";
+
+    link.click();
+
+    URL.revokeObjectURL(link.href);
+  };
+
+  meRender();
+
+})();
 </script>
+
+<!-- END MONEY ENGINE V10 -->
 </body>
 </html>
