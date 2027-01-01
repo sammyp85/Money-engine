@@ -1,33 +1,314 @@
-<div id="money-engine-connection" style="padding:15px;margin:15px;background:#172033;color:white;border-radius:12px;">
-  <h3>Money Engine Connection</h3>
-  <p id="engine-status">Connecting to backend...</p>
-  <p id="hunter-status">Checking Opportunity Hunter...</p>
-</div>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Money Engine AI</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 18px;
+  background: #0b1120;
+  color: #ffffff;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  padding: 22px;
+  background: #172033;
+  border-radius: 16px;
+  margin-bottom: 18px;
+}
+
+h1 {
+  margin: 0 0 8px;
+  color: #50e3a4;
+}
+
+.subtitle {
+  color: #b8c2d6;
+  font-size: 14px;
+}
+
+.status {
+  color: #50e3a4;
+  font-size: 14px;
+}
+
+section {
+  margin-bottom: 25px;
+}
+
+h2 {
+  font-size: 19px;
+  border-bottom: 1px solid #29364d;
+  padding-bottom: 10px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+.card {
+  background: #172033;
+  border: 1px solid #29364d;
+  padding: 16px;
+  border-radius: 13px;
+}
+
+.card h3 {
+  margin-top: 0;
+  color: #50e3a4;
+}
+
+.card p {
+  color: #c5cede;
+  font-size: 14px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.card a {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 10px 14px;
+  background: #50e3a4;
+  color: #07140e;
+  text-decoration: none;
+  border-radius: 8px;
+  font-weight: bold;
+  font-size: 13px;
+}
+
+.badge {
+  display: inline-block;
+  background: #263852;
+  color: #50e3a4;
+  padding: 5px 8px;
+  border-radius: 6px;
+  font-size: 12px;
+}
+
+.notice {
+  color: #b8c2d6;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+button {
+  background: #50e3a4;
+  color: #07140e;
+  border: none;
+  padding: 12px 18px;
+  border-radius: 9px;
+  font-weight: bold;
+  margin-top: 10px;
+}
+
+footer {
+  color: #8996aa;
+  font-size: 12px;
+  text-align: center;
+  padding: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>Money Engine AI ⚡</h1>
+  <p class="subtitle">Your online income opportunity dashboard</p>
+  <p id="connection" class="status">Connecting to Money Engine...</p>
+  <button onclick="loadDashboard()">Refresh Dashboard</button>
+</header>
+
+<section>
+  <h2>🌍 Opportunity Hunter</h2>
+  <p class="notice">Remote opportunities collected from connected public job feeds.</p>
+  <div id="opportunities" class="grid">
+    <div class="card">Loading opportunities...</div>
+  </div>
+</section>
+
+<section>
+  <h2>🧪 Website & App Testing</h2>
+  <p class="notice">Platforms where you can explore website and app testing work.</p>
+  <div id="testing" class="grid">
+    <div class="card">Loading testing platforms...</div>
+  </div>
+</section>
+
+<section>
+  <h2>💼 Freelance Platforms</h2>
+  <p class="notice">Platforms for offering services and finding freelance projects.</p>
+  <div id="freelance" class="grid">
+    <div class="card">Loading freelance platforms...</div>
+  </div>
+</section>
+
+<footer>
+  Money Engine AI · Opportunity discovery dashboard
+  <br><br>
+  Always verify eligibility, payment terms and platform legitimacy before working.
+</footer>
 
 <script>
 const API = "https://money-engine-ai.spoowola.workers.dev";
 
-async function connectMoneyEngine() {
+function findArray(data, possibleNames) {
+  for (const name of possibleNames) {
+    if (Array.isArray(data[name])) return data[name];
+  }
+
+  for (const value of Object.values(data)) {
+    if (Array.isArray(value)) return value;
+  }
+
+  return [];
+}
+
+function safeText(value, fallback = "Not provided") {
+  return value === undefined || value === null || value === ""
+    ? fallback
+    : String(value);
+}
+
+function makeCard(title, description, link, badge) {
+  const card = document.createElement("div");
+  card.className = "card";
+
+  const heading = document.createElement("h3");
+  heading.textContent = safeText(title, "Opportunity");
+
+  const label = document.createElement("span");
+  label.className = "badge";
+  label.textContent = safeText(badge, "Available");
+
+  const paragraph = document.createElement("p");
+  paragraph.textContent = safeText(description);
+
+  card.appendChild(heading);
+  card.appendChild(label);
+  card.appendChild(paragraph);
+
+  if (link) {
+    try {
+      const parsed = new URL(link);
+
+      if (parsed.protocol === "https:" || parsed.protocol === "http:") {
+        const button = document.createElement("a");
+        button.href = parsed.href;
+        button.target = "_blank";
+        button.rel = "noopener noreferrer";
+        button.textContent = "View Opportunity";
+        card.appendChild(button);
+      }
+    } catch (error) {
+      // Ignore invalid links.
+    }
+  }
+
+  return card;
+}
+
+async function loadSection(endpoint, containerId, type) {
+  const container = document.getElementById(containerId);
+  container.replaceChildren();
+
+  try {
+    const response = await fetch(API + endpoint);
+
+    if (!response.ok) {
+      throw new Error("Request failed");
+    }
+
+    const data = await response.json();
+
+    let items = [];
+
+    if (type === "opportunities") {
+      items = findArray(data, ["opportunities", "jobs", "results", "data"]);
+    } else {
+      items = findArray(data, ["platforms", "testing", "freelance", "results", "data"]);
+    }
+
+    if (items.length === 0) {
+      const message = document.createElement("div");
+      message.className = "card";
+      message.textContent = data.message || "No listings were returned by this endpoint.";
+      container.appendChild(message);
+      return;
+    }
+
+    items.forEach(item => {
+      const title = item.title || item.name || item.company || "Opportunity";
+      const description = [
+        item.company,
+        item.location,
+        item.salary,
+        item.payment,
+        item.description,
+        item.notes,
+        item.eligibility
+      ].filter(Boolean).join(" · ");
+
+      const link = item.url || item.link || item.website || item.signup || "";
+
+      const badge = item.category ||
+                    item.type ||
+                    item.currency ||
+                    item.source ||
+                    "Platform";
+
+      container.appendChild(
+        makeCard(title, description, link, badge)
+      );
+    });
+
+  } catch (error) {
+    const message = document.createElement("div");
+    message.className = "card";
+    message.textContent = "Could not load this section. Please refresh and try again.";
+    container.appendChild(message);
+  }
+}
+
+async function loadDashboard() {
+  const connection = document.getElementById("connection");
+  connection.textContent = "Checking backend...";
+
   try {
     const response = await fetch(API);
     const data = await response.json();
 
-    document.getElementById("engine-status").textContent =
-      "Backend: " + data.status;
+    if (!response.ok) {
+      throw new Error("Backend unavailable");
+    }
 
-    const hunterResponse = await fetch(API + "/opportunities");
-    const hunterData = await hunterResponse.json();
-
-    document.getElementById("hunter-status").textContent =
-      "Opportunity Hunter: " + hunterData.status;
+    connection.textContent =
+      "● Backend online · Version " + safeText(data.version, "Connected");
 
   } catch (error) {
-    document.getElementById("engine-status").textContent =
-      "Connection failed. Please try again.";
+    connection.textContent = "● Backend connection failed";
   }
+
+  await Promise.all([
+    loadSection("/opportunities", "opportunities", "opportunities"),
+    loadSection("/testing", "testing", "platforms"),
+    loadSection("/freelance", "freelance", "platforms")
+  ]);
 }
 
-connectMoneyEngine();
+loadDashboard();
 </script>
+
 </body>
 </html>
