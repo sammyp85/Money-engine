@@ -1,273 +1,244 @@
-<!-- MONEY ENGINE V11.0 - EARNINGS & PAYMENT TRACKER -->
-<section id="money-engine-v11" style="max-width:1000px;margin:35px auto;padding:20px;background:#111827;color:#f9fafb;border-radius:16px;font-family:Arial,sans-serif;">
+<!-- MONEY ENGINE V12.0 - AUTOMATED OPPORTUNITY MONITOR -->
+<section id="money-engine-v12" style="max-width:1000px;margin:35px auto;padding:20px;background:#111827;color:#f9fafb;border-radius:16px;font-family:Arial,sans-serif;">
 
-  <h2 style="margin-top:0;">💰 Earnings & Payment Tracker v11.0</h2>
-  <p style="color:#9ca3af;">Track your real earnings, pending payments and withdrawals.</p>
+  <h2 style="margin-top:0;">🤖 Opportunity Monitoring v12.0</h2>
+  <p style="color:#9ca3af;">Monitor new remote opportunities while your dashboard is open.</p>
 
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px;margin:20px 0;">
+  <div style="background:#1f2937;padding:16px;border-radius:12px;margin:15px 0;">
+    <h3 style="margin-top:0;">Monitoring Status</h3>
+    <p id="v12Status">Preparing monitor...</p>
+    <p id="v12LastScan" style="font-size:13px;color:#9ca3af;">Last scan: Not yet scanned</p>
+    <p id="v12NextScan" style="font-size:13px;color:#9ca3af;">Automatic scan: Every 5 minutes</p>
 
-    <div style="background:#1f2937;padding:15px;border-radius:12px;">
-      <small style="color:#9ca3af;">Pending USD</small>
-      <h2 id="v11PendingUSD">$0.00</h2>
-    </div>
+    <button onclick="v12Scan()" style="padding:12px;background:#16a34a;color:white;border:0;border-radius:7px;font-weight:bold;width:100%;margin:8px 0;">
+      🔎 Scan for Opportunities Now
+    </button>
 
-    <div style="background:#1f2937;padding:15px;border-radius:12px;">
-      <small style="color:#9ca3af;">Received USD</small>
-      <h2 id="v11ReceivedUSD">$0.00</h2>
-    </div>
-
-    <div style="background:#1f2937;padding:15px;border-radius:12px;">
-      <small style="color:#9ca3af;">Withdrawn USD</small>
-      <h2 id="v11WithdrawnUSD">$0.00</h2>
-    </div>
-
-    <div style="background:#1f2937;padding:15px;border-radius:12px;">
-      <small style="color:#9ca3af;">Received NGN</small>
-      <h2 id="v11ReceivedNGN">₦0.00</h2>
-    </div>
-
-  </div>
-
-  <div style="background:#1f2937;padding:18px;border-radius:12px;margin-bottom:20px;">
-    <h3>➕ Record a Payment</h3>
-
-    <label>Opportunity / Job Title</label>
-    <input id="v11Title" placeholder="Example: Website Testing" style="width:100%;box-sizing:border-box;padding:12px;margin:7px 0 14px;border-radius:7px;border:0;">
-
-    <label>Company / Platform</label>
-    <input id="v11Company" placeholder="Example: uTest" style="width:100%;box-sizing:border-box;padding:12px;margin:7px 0 14px;border-radius:7px;border:0;">
-
-    <label>Amount</label>
-    <input id="v11Amount" type="number" min="0.01" step="0.01" placeholder="Enter amount" style="width:100%;box-sizing:border-box;padding:12px;margin:7px 0 14px;border-radius:7px;border:0;">
-
-    <label>Currency</label>
-    <select id="v11Currency" style="width:100%;box-sizing:border-box;padding:12px;margin:7px 0 14px;border-radius:7px;">
-      <option value="USD">USD ($)</option>
-      <option value="NGN">NGN (₦)</option>
-    </select>
-
-    <label>Payment Status</label>
-    <select id="v11Status" style="width:100%;box-sizing:border-box;padding:12px;margin:7px 0 14px;border-radius:7px;">
-      <option value="Pending">Payment Pending</option>
-      <option value="Received">Payment Received</option>
-      <option value="Withdrawn">Withdrawal Completed</option>
-    </select>
-
-    <label>Payment Date</label>
-    <input id="v11Date" type="date" style="width:100%;box-sizing:border-box;padding:12px;margin:7px 0 14px;border-radius:7px;">
-
-    <label>Notes</label>
-    <textarea id="v11Notes" placeholder="Optional payment details..." style="width:100%;box-sizing:border-box;padding:12px;margin:7px 0 14px;border-radius:7px;min-height:65px;"></textarea>
-
-    <button onclick="v11AddPayment()" style="width:100%;padding:14px;background:#16a34a;color:white;border:0;border-radius:8px;font-weight:bold;font-size:16px;">
-      Save Payment Record
+    <button onclick="v12EnableNotifications()" style="padding:12px;background:#2563eb;color:white;border:0;border-radius:7px;font-weight:bold;width:100%;margin:8px 0;">
+      🔔 Enable Notifications
     </button>
   </div>
 
-  <div style="background:#1f2937;padding:18px;border-radius:12px;">
-    <h3>📊 Payment History</h3>
+  <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:20px 0;">
+    <div style="background:#1f2937;padding:15px;border-radius:10px;">
+      <small style="color:#9ca3af;">New Opportunities</small>
+      <h2 id="v12NewCount">0</h2>
+    </div>
 
-    <select id="v11Filter" onchange="v11Render()" style="width:100%;padding:12px;border-radius:7px;margin-bottom:15px;">
-      <option value="All">All Payments</option>
-      <option value="Pending">Pending</option>
-      <option value="Received">Received</option>
-      <option value="Withdrawn">Withdrawn</option>
-    </select>
+    <div style="background:#1f2937;padding:15px;border-radius:10px;">
+      <small style="color:#9ca3af;">Total Detected</small>
+      <h2 id="v12TotalCount">0</h2>
+    </div>
+  </div>
 
-    <div id="v11History"></div>
-
-    <button onclick="v11Export()" style="width:100%;padding:13px;margin-top:15px;background:#2563eb;color:white;border:0;border-radius:8px;font-weight:bold;">
-      📥 Export Payment History
-    </button>
+  <div style="background:#1f2937;padding:16px;border-radius:12px;">
+    <h3>🆕 Newly Detected Opportunities</h3>
+    <div id="v12Results">
+      <p style="color:#9ca3af;">Waiting for the first scan...</p>
+    </div>
   </div>
 
   <p style="font-size:12px;color:#9ca3af;margin-top:15px;">
-    Records are stored in this browser on this device. Export your records regularly as a backup.
+    Monitoring runs while this dashboard remains open. Listings and eligibility are not independently verified. Always check the original job listing before applying.
   </p>
 
 </section>
 
 <script>
 (function () {
-  const STORAGE_KEY = "money_engine_v11_payments";
+  const API = "https://money-engine-ai.spoowola.workers.dev/opportunities";
+  const STORAGE = "money_engine_v12_seen";
+  const NEW_STORAGE = "money_engine_v12_new";
+  const INTERVAL = 5 * 60 * 1000;
 
-  let payments = [];
+  let seen = new Set();
+  let newItems = [];
+  let timer = null;
+  let scanning = false;
 
   try {
-    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
-    payments = Array.isArray(saved) ? saved : [];
+    seen = new Set(JSON.parse(localStorage.getItem(STORAGE) || "[]"));
+    newItems = JSON.parse(localStorage.getItem(NEW_STORAGE) || "[]");
+    if (!Array.isArray(newItems)) newItems = [];
   } catch (error) {
-    payments = [];
+    seen = new Set();
+    newItems = [];
   }
 
   function save() {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(payments));
+    localStorage.setItem(STORAGE, JSON.stringify([...seen]));
+    localStorage.setItem(NEW_STORAGE, JSON.stringify(newItems));
   }
 
   function escapeHTML(value) {
-    return String(value ?? "").replace(/[&<>"']/g, function (character) {
-      return {
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;",
-        "'": "&#039;"
-      }[character];
-    });
+    return String(value ?? "").replace(/[&<>"']/g, character => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#039;"
+    })[character]);
   }
 
-  function money(amount, currency) {
-    return currency === "USD"
-      ? "$" + Number(amount).toFixed(2)
-      : "₦" + Number(amount).toLocaleString("en-NG", {
-          minimumFractionDigits: 2,
-          maximumFractionDigits: 2
-        });
+  function getList(data) {
+    if (Array.isArray(data)) return data;
+    if (Array.isArray(data.opportunities)) return data.opportunities;
+    if (Array.isArray(data.results)) return data.results;
+    if (Array.isArray(data.jobs)) return data.jobs;
+    if (Array.isArray(data.data)) return data.data;
+    return [];
   }
 
-  window.v11AddPayment = function () {
-    const title = document.getElementById("v11Title").value.trim();
-    const company = document.getElementById("v11Company").value.trim();
-    const amount = Number(document.getElementById("v11Amount").value);
-    const currency = document.getElementById("v11Currency").value;
-    const status = document.getElementById("v11Status").value;
-    const date = document.getElementById("v11Date").value;
-    const notes = document.getElementById("v11Notes").value.trim();
-
-    if (!title || !company || !date || !Number.isFinite(amount) || amount <= 0) {
-      alert("Please enter a job title, company, valid amount and payment date.");
-      return;
-    }
-
-    payments.unshift({
-      id: Date.now().toString() + Math.random().toString(36).slice(2),
-      title,
-      company,
-      amount,
-      currency,
-      status,
-      date,
-      notes,
-      createdAt: new Date().toISOString()
-    });
-
-    save();
-    v11Render();
-
-    document.getElementById("v11Title").value = "";
-    document.getElementById("v11Company").value = "";
-    document.getElementById("v11Amount").value = "";
-    document.getElementById("v11Notes").value = "";
-
-    alert("Payment record saved successfully!");
-  };
-
-  window.v11UpdateStatus = function (id, status) {
-    const payment = payments.find(item => item.id === id);
-    if (!payment) return;
-
-    payment.status = status;
-    payment.updatedAt = new Date().toISOString();
-
-    save();
-    v11Render();
-  };
-
-  window.v11DeletePayment = function (id) {
-    if (!confirm("Delete this payment record?")) return;
-
-    payments = payments.filter(item => item.id !== id);
-    save();
-    v11Render();
-  };
-
-  window.v11Export = function () {
-    const data = JSON.stringify(payments, null, 2);
-    const blob = new Blob([data], { type: "application/json" });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement("a");
-
-    link.href = url;
-    link.download = "Money-Engine-Payment-History.json";
-    link.click();
-
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
-  };
-
-  window.v11Render = function () {
-    const total = (currency, status) =>
-      payments
-        .filter(item => item.currency === currency && item.status === status)
-        .reduce((sum, item) => sum + Number(item.amount), 0);
-
-    document.getElementById("v11PendingUSD").textContent =
-      money(total("USD", "Pending"), "USD");
-
-    document.getElementById("v11ReceivedUSD").textContent =
-      money(total("USD", "Received"), "USD");
-
-    document.getElementById("v11WithdrawnUSD").textContent =
-      money(total("USD", "Withdrawn"), "USD");
-
-    document.getElementById("v11ReceivedNGN").textContent =
-      money(total("NGN", "Received"), "NGN");
-
-    const filter = document.getElementById("v11Filter").value;
-
-    const filtered = payments.filter(item =>
-      filter === "All" || item.status === filter
+  function getId(item) {
+    return String(
+      item.id ||
+      item.url ||
+      item.link ||
+      item.apply_url ||
+      (item.company || "") + "|" + (item.title || item.position || "")
     );
+  }
 
-    const history = document.getElementById("v11History");
+  function isUSD(item) {
+    const text = String(
+      item.salary || item.payment || item.compensation || ""
+    );
+    return /\bUSD\b|US dollar|\$/i.test(text);
+  }
 
-    if (!filtered.length) {
-      history.innerHTML =
-        '<p style="color:#9ca3af;text-align:center;padding:20px;">No payment records yet.</p>';
+  function nigeriaPossible(item) {
+    const text = [
+      item.location,
+      item.description,
+      item.remote,
+      item.country
+    ].join(" ").toLowerCase();
+
+    return /worldwide|anywhere|global|africa|nigeria|all countries|remote/i.test(text);
+  }
+
+  function render() {
+    document.getElementById("v12NewCount").textContent = newItems.length;
+    document.getElementById("v12TotalCount").textContent = seen.size;
+
+    const box = document.getElementById("v12Results");
+
+    if (!newItems.length) {
+      box.innerHTML = '<p style="color:#9ca3af;">No newly detected opportunities yet.</p>';
       return;
     }
 
-    history.innerHTML = filtered.map(item => `
-      <div style="background:#374151;padding:15px;border-radius:10px;margin-bottom:12px;">
-        <h4 style="margin:0 0 7px;">${escapeHTML(item.title)}</h4>
-
-        <p style="margin:5px 0;color:#d1d5db;">
-          ${escapeHTML(item.company)}
-        </p>
-
-        <h3 style="margin:10px 0;">
-          ${money(item.amount, item.currency)}
-        </h3>
-
-        <p style="font-size:13px;color:#d1d5db;">
-          Date: ${escapeHTML(item.date)}
-        </p>
-
-        <p style="font-size:13px;color:#d1d5db;">
-          Status: <strong>${escapeHTML(item.status)}</strong>
-        </p>
-
-        ${item.notes ? `<p style="font-size:13px;">${escapeHTML(item.notes)}</p>` : ""}
-
-        <label style="font-size:13px;">Update status:</label>
-
-        <select onchange="v11UpdateStatus('${item.id}',this.value)"
-          style="width:100%;padding:9px;margin:7px 0;border-radius:6px;">
-          <option value="Pending" ${item.status === "Pending" ? "selected" : ""}>Payment Pending</option>
-          <option value="Received" ${item.status === "Received" ? "selected" : ""}>Payment Received</option>
-          <option value="Withdrawn" ${item.status === "Withdrawn" ? "selected" : ""}>Withdrawal Completed</option>
-        </select>
-
-        <button onclick="v11DeletePayment('${item.id}')"
-          style="padding:9px 13px;background:#dc2626;color:white;border:0;border-radius:6px;">
-          Delete Record
-        </button>
+    box.innerHTML = newItems.slice(0, 30).map(item => `
+      <div style="background:#374151;padding:14px;border-radius:9px;margin:12px 0;">
+        <h4 style="margin:0 0 8px;">${escapeHTML(item.title || item.position || "Untitled opportunity")}</h4>
+        <p style="margin:5px 0;color:#d1d5db;">${escapeHTML(item.company || "Company not specified")}</p>
+        <p style="font-size:13px;color:#d1d5db;">Location: ${escapeHTML(item.location || "Not specified")}</p>
+        <p style="font-size:13px;color:#d1d5db;">Payment: ${escapeHTML(item.salary || item.payment || "Not specified")}</p>
+        <p style="font-size:13px;">${isUSD(item) ? "💵 Possible USD payment" : "Currency not confirmed"} | ${nigeriaPossible(item) ? "🌍 May accept international applicants" : "🇳🇬 Nigeria eligibility unclear"}</p>
+        ${item.url || item.link ? `<a href="${escapeHTML(item.url || item.link)}" target="_blank" rel="noopener noreferrer" style="color:#60a5fa;">View Original Opportunity ↗</a>` : ""}
       </div>
     `).join("");
+  }
+
+  window.v12EnableNotifications = async function () {
+    if (!("Notification" in window)) {
+      alert("Notifications are not supported by this browser.");
+      return;
+    }
+
+    const permission = await Notification.requestPermission();
+
+    if (permission === "granted") {
+      alert("Notifications enabled!");
+    } else {
+      alert("Notifications were not enabled. You can still monitor opportunities on the dashboard.");
+    }
   };
 
-  v11Render();
+  window.v12Scan = async function () {
+    if (scanning) return;
+
+    scanning = true;
+    document.getElementById("v12Status").textContent = "🔄 Scanning for opportunities...";
+
+    try {
+      const response = await fetch(API, { cache: "no-store" });
+
+      if (!response.ok) {
+        throw new Error("Opportunity feed returned HTTP " + response.status);
+      }
+
+      const data = await response.json();
+      const opportunities = getList(data);
+
+      if (!opportunities.length) {
+        throw new Error("No readable opportunity list was found in the feed.");
+      }
+
+      const discovered = [];
+
+      opportunities.forEach(item => {
+        const id = getId(item);
+
+        if (!seen.has(id)) {
+          seen.add(id);
+          discovered.push(item);
+        }
+      });
+
+      if (discovered.length) {
+        newItems = [...discovered.map(item => ({
+          ...item,
+          detectedAt: new Date().toISOString()
+        })), ...newItems].slice(0, 100);
+
+        if ("Notification" in window && Notification.permission === "granted") {
+          new Notification("Money Engine: New Opportunities", {
+            body: discovered.length + " new listing(s) detected."
+          });
+        }
+      }
+
+      save();
+      render();
+
+      document.getElementById("v12Status").textContent =
+        "🟢 Monitoring active — feed scanned successfully.";
+
+      document.getElementById("v12LastScan").textContent =
+        "Last scan: " + new Date().toLocaleString();
+
+    } catch (error) {
+      document.getElementById("v12Status").textContent =
+        "⚠️ Scan failed: " + error.message;
+    } finally {
+      scanning = false;
+    }
+  };
+
+  function startMonitoring() {
+    if (timer) clearInterval(timer);
+
+    timer = setInterval(() => {
+      if (document.visibilityState === "visible") {
+        v12Scan();
+      }
+    }, INTERVAL);
+  }
+
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible") {
+      document.getElementById("v12NextScan").textContent =
+        "Automatic scan: Every 5 minutes while dashboard is open.";
+    }
+  });
+
+  render();
+  v12Scan();
+  startMonitoring();
+
 })();
 </script>
-<!-- END MONEY ENGINE V11.0 -->
+<!-- END MONEY ENGINE V12.0 -->
 </body>
 </html>
