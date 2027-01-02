@@ -1,0 +1,9 @@
+{
+  "$schema": "https://schema.cloudflare.com/wrangler/config-schema.json",
+  "name": "money-engine-browser-test",
+  "main": "src/index.js",
+  "compatibility_date": "2027-01-02",
+  "browser": {
+    "binding": "MYBROWSER"
+  }
+}
