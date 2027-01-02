@@ -1,244 +1,733 @@
-<!-- MONEY ENGINE V12.0 - AUTOMATED OPPORTUNITY MONITOR -->
-<section id="money-engine-v12" style="max-width:1000px;margin:35px auto;padding:20px;background:#111827;color:#f9fafb;border-radius:16px;font-family:Arial,sans-serif;">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d19">
+<title>Money Engine | v13.0</title>
 
-  <h2 style="margin-top:0;">🤖 Opportunity Monitoring v12.0</h2>
-  <p style="color:#9ca3af;">Monitor new remote opportunities while your dashboard is open.</p>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080d19;color:#f1f5f9;font-family:Arial,sans-serif}
+header{padding:20px;background:#111a2b;border-bottom:1px solid #25334a}
+header h2{margin:0;color:#4ade80}
+header small{color:#94a3b8}
+nav{display:flex;overflow-x:auto;gap:8px;padding:12px;background:#111a2b;position:sticky;top:0;z-index:5}
+nav button{background:#25334a;color:white;border:0;padding:12px;border-radius:9px;white-space:nowrap}
+nav button.active{background:#16a34a}
+main{max-width:1100px;margin:auto;padding:16px}
+.page{display:none}
+.page.active{display:block}
+h2,h3{margin-top:10px}
+.muted{color:#94a3b8}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.card{background:#111a2b;border:1px solid #25334a;padding:16px;border-radius:13px;margin-bottom:13px}
+.metric{font-size:23px;font-weight:bold;margin-top:10px;overflow-wrap:anywhere}
+input,select,textarea{width:100%;padding:12px;margin:7px 0 14px;background:#080d19;color:white;border:1px solid #334155;border-radius:8px}
+label{font-size:13px;color:#cbd5e1}
+button.primary{background:#16a34a;color:white;border:0;padding:13px;border-radius:8px;font-weight:bold;width:100%}
+button.secondary{background:#2563eb;color:white;border:0;padding:11px;border-radius:8px}
+button.danger{background:#dc2626;color:white;border:0;padding:9px;border-radius:7px}
+.item{background:#1b2940;padding:14px;border-radius:10px;margin:12px 0}
+.item h4{margin:0 0 8px}
+a{color:#60a5fa}
+.badge{display:inline-block;padding:5px 8px;background:#263a53;border-radius:6px;font-size:12px;margin:3px}
+.success{color:#4ade80}
+.warning{color:#fbbf24}
+footer{text-align:center;color:#64748b;padding:25px;font-size:12px}
+@media(min-width:650px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+</style>
+</head>
 
-  <div style="background:#1f2937;padding:16px;border-radius:12px;margin:15px 0;">
-    <h3 style="margin-top:0;">Monitoring Status</h3>
-    <p id="v12Status">Preparing monitor...</p>
-    <p id="v12LastScan" style="font-size:13px;color:#9ca3af;">Last scan: Not yet scanned</p>
-    <p id="v12NextScan" style="font-size:13px;color:#9ca3af;">Automatic scan: Every 5 minutes</p>
+<body>
 
-    <button onclick="v12Scan()" style="padding:12px;background:#16a34a;color:white;border:0;border-radius:7px;font-weight:bold;width:100%;margin:8px 0;">
-      🔎 Scan for Opportunities Now
-    </button>
+<header>
+<h2>⚡ MONEY ENGINE</h2>
+<small>Version 13.0 | Earning & Opportunity Dashboard</small>
+</header>
 
-    <button onclick="v12EnableNotifications()" style="padding:12px;background:#2563eb;color:white;border:0;border-radius:7px;font-weight:bold;width:100%;margin:8px 0;">
-      🔔 Enable Notifications
-    </button>
-  </div>
+<nav>
+<button class="active" onclick="showPage('home',this)">🏠 Home</button>
+<button onclick="showPage('earn',this)">💰 Earn</button>
+<button onclick="showPage('ai',this)">🤖 AI Hunter</button>
+<button onclick="showPage('work',this)">📋 My Work</button>
+<button onclick="showPage('wallet',this)">👛 Wallet</button>
+<button onclick="showPage('monitor',this)">🔎 Monitor</button>
+</nav>
 
-  <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:20px 0;">
-    <div style="background:#1f2937;padding:15px;border-radius:10px;">
-      <small style="color:#9ca3af;">New Opportunities</small>
-      <h2 id="v12NewCount">0</h2>
-    </div>
+<main>
 
-    <div style="background:#1f2937;padding:15px;border-radius:10px;">
-      <small style="color:#9ca3af;">Total Detected</small>
-      <h2 id="v12TotalCount">0</h2>
-    </div>
-  </div>
+<!-- HOME -->
+<section id="home" class="page active">
+<h2>Welcome to Money Engine</h2>
+<p class="muted">Your online earning and financial command centre.</p>
 
-  <div style="background:#1f2937;padding:16px;border-radius:12px;">
-    <h3>🆕 Newly Detected Opportunities</h3>
-    <div id="v12Results">
-      <p style="color:#9ca3af;">Waiting for the first scan...</p>
-    </div>
-  </div>
+<div class="grid">
+<div class="card">
+<small class="muted">Received USD</small>
+<div class="metric" id="homeUSD">$0.00</div>
+</div>
 
-  <p style="font-size:12px;color:#9ca3af;margin-top:15px;">
-    Monitoring runs while this dashboard remains open. Listings and eligibility are not independently verified. Always check the original job listing before applying.
-  </p>
+<div class="card">
+<small class="muted">Received NGN</small>
+<div class="metric" id="homeNGN">₦0.00</div>
+</div>
 
+<div class="card">
+<small class="muted">Pending USD</small>
+<div class="metric" id="homePending">$0.00</div>
+</div>
+
+<div class="card">
+<small class="muted">Applications</small>
+<div class="metric" id="homeApplications">0</div>
+</div>
+</div>
+
+<div class="card">
+<h3>Financial Overview</h3>
+<p>Total received: <strong id="homeReceived">$0.00</strong></p>
+<p>Withdrawals recorded: <strong id="homeWithdrawals">$0.00</strong></p>
+<p>Available recorded balance: <strong id="homeAvailable">$0.00</strong></p>
+<p class="muted">Balances are based on records you enter. They are not connected to a bank account.</p>
+</div>
+
+<div class="card">
+<h3>Quick Actions</h3>
+<button class="primary" onclick="showPage('earn')">Find Earning Opportunities</button>
+<br><br>
+<button class="secondary" onclick="showPage('wallet')">Open Wallet</button>
+</div>
 </section>
 
+<!-- EARN -->
+<section id="earn" class="page">
+<h2>💰 Earning Opportunities</h2>
+<p class="muted">Explore available listings and external earning platforms.</p>
+
+<button class="primary" onclick="loadOpportunities()">Refresh Opportunities</button>
+
+<h3>Remote Job Listings</h3>
+<div id="jobResults" class="muted">Loading opportunities...</div>
+
+<h3>Website & App Testing</h3>
+<div id="testingResults" class="muted">Loading platforms...</div>
+
+<h3>Research Platforms</h3>
+<div id="researchResults" class="muted">Loading platforms...</div>
+
+<h3>Freelance Platforms</h3>
+<div id="freelanceResults" class="muted">Loading platforms...</div>
+</section>
+
+<!-- AI -->
+<section id="ai" class="page">
+<h2>🤖 AI Opportunity Hunter</h2>
+<p class="muted">Submit an opportunity for AI analysis.</p>
+
+<div class="card">
+<label>Job Title</label>
+<input id="aiTitle" placeholder="Enter opportunity title">
+
+<label>Company</label>
+<input id="aiCompany" placeholder="Company or platform">
+
+<label>Location</label>
+<input id="aiLocation" placeholder="Location">
+
+<label>Advertised Payment</label>
+<input id="aiSalary" placeholder="Example: $20 per task">
+
+<label>Original Listing URL</label>
+<input id="aiURL" placeholder="https://">
+
+<label>Job Description</label>
+<textarea id="aiDescription" rows="5" placeholder="Paste the job description here"></textarea>
+
+<button class="primary" onclick="analyseOpportunity()">Analyse Opportunity</button>
+</div>
+
+<div class="card">
+<h3>AI Analysis</h3>
+<div id="aiResult" class="muted">Your analysis will appear here.</div>
+</div>
+</section>
+
+<!-- WORK -->
+<section id="work" class="page">
+<h2>📋 My Work</h2>
+
+<div class="grid">
+<div class="card">
+<small class="muted">Saved Applications</small>
+<div class="metric" id="workTotal">0</div>
+</div>
+<div class="card">
+<small class="muted">Pending</small>
+<div class="metric" id="workPending">0</div>
+</div>
+</div>
+
+<div class="card">
+<h3>Add Application</h3>
+<label>Opportunity Title</label>
+<input id="appTitle" placeholder="Job title">
+
+<label>Company</label>
+<input id="appCompany" placeholder="Company">
+
+<label>Payment Advertised</label>
+<input id="appPayment" placeholder="Example: $50">
+
+<label>Application Link</label>
+<input id="appLink" placeholder="https://">
+
+<label>Status</label>
+<select id="appStatus">
+<option>Not Applied</option>
+<option>Applied</option>
+<option>Pending</option>
+<option>Accepted</option>
+<option>Rejected</option>
+</select>
+
+<label>Notes</label>
+<textarea id="appNotes"></textarea>
+
+<button class="primary" onclick="addApplication()">Save Application</button>
+</div>
+
+<h3>Application History</h3>
+<div id="applicationHistory"></div>
+
+<button class="secondary" onclick="exportApplications()">Export Applications</button>
+</section>
+
+<!-- WALLET -->
+<section id="wallet" class="page">
+<h2>👛 My Wallet</h2>
+<p class="muted">Track actual payments and withdrawals manually.</p>
+
+<div class="grid">
+<div class="card">
+<small class="muted">Received USD</small>
+<div class="metric" id="walletUSD">$0.00</div>
+</div>
+<div class="card">
+<small class="muted">Pending USD</small>
+<div class="metric" id="walletPending">$0.00</div>
+</div>
+<div class="card">
+<small class="muted">Withdrawn USD</small>
+<div class="metric" id="walletWithdrawn">$0.00</div>
+</div>
+<div class="card">
+<small class="muted">Received NGN</small>
+<div class="metric" id="walletNGN">₦0.00</div>
+</div>
+</div>
+
+<div class="card">
+<h3>Record Earnings or Payment</h3>
+
+<label>Job or Task</label>
+<input id="payTitle" placeholder="Task name">
+
+<label>Company</label>
+<input id="payCompany" placeholder="Company">
+
+<label>Amount</label>
+<input id="payAmount" type="number" min="0.01" step="0.01" placeholder="Amount">
+
+<label>Currency</label>
+<select id="payCurrency">
+<option value="USD">USD ($)</option>
+<option value="NGN">NGN (₦)</option>
+</select>
+
+<label>Payment Status</label>
+<select id="payStatus">
+<option value="Pending">Payment Pending</option>
+<option value="Received">Payment Received</option>
+<option value="Withdrawn">Withdrawal Completed</option>
+</select>
+
+<label>Date</label>
+<input id="payDate" type="date">
+
+<button class="primary" onclick="addPayment()">Save Transaction</button>
+</div>
+
+<h3>Transaction History</h3>
+<div id="paymentHistory"></div>
+
+<button class="secondary" onclick="exportPayments()">Export Payment History</button>
+</section>
+
+<!-- MONITOR -->
+<section id="monitor" class="page">
+<h2>🔎 Opportunity Monitor</h2>
+
+<div class="card">
+<h3>Monitoring Status</h3>
+<p id="monitorStatus">Monitor not started.</p>
+<p id="monitorLast" class="muted">No scan yet.</p>
+<button class="primary" onclick="scanOpportunities()">Scan Now</button>
+<br><br>
+<button class="secondary" onclick="enableNotifications()">Enable Notifications</button>
+</div>
+
+<div class="card">
+<p>New opportunities detected: <strong id="monitorNew">0</strong></p>
+<p>Total previously detected: <strong id="monitorTotal">0</strong></p>
+</div>
+
+<h3>Newly Detected Opportunities</h3>
+<div id="monitorResults"></div>
+</section>
+
+</main>
+
+<footer>
+Money Engine v13.0 | Independent opportunity discovery and record keeping.
+</footer>
+
 <script>
-(function () {
-  const API = "https://money-engine-ai.spoowola.workers.dev/opportunities";
-  const STORAGE = "money_engine_v12_seen";
-  const NEW_STORAGE = "money_engine_v12_new";
-  const INTERVAL = 5 * 60 * 1000;
+const API = "https://money-engine-ai.spoowola.workers.dev";
 
-  let seen = new Set();
-  let newItems = [];
-  let timer = null;
-  let scanning = false;
-
+const readStorage = key => {
   try {
-    seen = new Set(JSON.parse(localStorage.getItem(STORAGE) || "[]"));
-    newItems = JSON.parse(localStorage.getItem(NEW_STORAGE) || "[]");
-    if (!Array.isArray(newItems)) newItems = [];
-  } catch (error) {
-    seen = new Set();
-    newItems = [];
-  }
-
-  function save() {
-    localStorage.setItem(STORAGE, JSON.stringify([...seen]));
-    localStorage.setItem(NEW_STORAGE, JSON.stringify(newItems));
-  }
-
-  function escapeHTML(value) {
-    return String(value ?? "").replace(/[&<>"']/g, character => ({
-      "&": "&amp;",
-      "<": "&lt;",
-      ">": "&gt;",
-      '"': "&quot;",
-      "'": "&#039;"
-    })[character]);
-  }
-
-  function getList(data) {
-    if (Array.isArray(data)) return data;
-    if (Array.isArray(data.opportunities)) return data.opportunities;
-    if (Array.isArray(data.results)) return data.results;
-    if (Array.isArray(data.jobs)) return data.jobs;
-    if (Array.isArray(data.data)) return data.data;
+    const value = JSON.parse(localStorage.getItem(key) || "[]");
+    return Array.isArray(value) ? value : [];
+  } catch {
     return [];
   }
+};
 
-  function getId(item) {
-    return String(
-      item.id ||
-      item.url ||
-      item.link ||
-      item.apply_url ||
-      (item.company || "") + "|" + (item.title || item.position || "")
-    );
-  }
+let applications = readStorage("money_engine_v10_applications");
+let payments = readStorage("money_engine_v11_payments");
+let seen = new Set(readStorage("money_engine_v12_seen"));
+let newItems = readStorage("money_engine_v12_new");
 
-  function isUSD(item) {
-    const text = String(
-      item.salary || item.payment || item.compensation || ""
-    );
-    return /\bUSD\b|US dollar|\$/i.test(text);
-  }
+function saveAll() {
+  localStorage.setItem("money_engine_v10_applications", JSON.stringify(applications));
+  localStorage.setItem("money_engine_v11_payments", JSON.stringify(payments));
+  localStorage.setItem("money_engine_v12_seen", JSON.stringify([...seen]));
+  localStorage.setItem("money_engine_v12_new", JSON.stringify(newItems));
+}
 
-  function nigeriaPossible(item) {
-    const text = [
-      item.location,
-      item.description,
-      item.remote,
-      item.country
-    ].join(" ").toLowerCase();
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, c => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
+  })[c]);
+}
 
-    return /worldwide|anywhere|global|africa|nigeria|all countries|remote/i.test(text);
-  }
+function showPage(id, button) {
+  document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
 
-  function render() {
-    document.getElementById("v12NewCount").textContent = newItems.length;
-    document.getElementById("v12TotalCount").textContent = seen.size;
+  document.querySelectorAll("nav button").forEach(b => b.classList.remove("active"));
+  if (button) button.classList.add("active");
 
-    const box = document.getElementById("v12Results");
+  refreshDashboard();
+}
 
-    if (!newItems.length) {
-      box.innerHTML = '<p style="color:#9ca3af;">No newly detected opportunities yet.</p>';
-      return;
-    }
+function amount(currency, status) {
+  return payments
+    .filter(p => p.currency === currency && p.status === status)
+    .reduce((sum,p) => sum + Number(p.amount || 0),0);
+}
 
-    box.innerHTML = newItems.slice(0, 30).map(item => `
-      <div style="background:#374151;padding:14px;border-radius:9px;margin:12px 0;">
-        <h4 style="margin:0 0 8px;">${escapeHTML(item.title || item.position || "Untitled opportunity")}</h4>
-        <p style="margin:5px 0;color:#d1d5db;">${escapeHTML(item.company || "Company not specified")}</p>
-        <p style="font-size:13px;color:#d1d5db;">Location: ${escapeHTML(item.location || "Not specified")}</p>
-        <p style="font-size:13px;color:#d1d5db;">Payment: ${escapeHTML(item.salary || item.payment || "Not specified")}</p>
-        <p style="font-size:13px;">${isUSD(item) ? "💵 Possible USD payment" : "Currency not confirmed"} | ${nigeriaPossible(item) ? "🌍 May accept international applicants" : "🇳🇬 Nigeria eligibility unclear"}</p>
-        ${item.url || item.link ? `<a href="${escapeHTML(item.url || item.link)}" target="_blank" rel="noopener noreferrer" style="color:#60a5fa;">View Original Opportunity ↗</a>` : ""}
-      </div>
-    `).join("");
-  }
+function formatMoney(value,currency) {
+  return currency === "USD"
+    ? "$" + value.toFixed(2)
+    : "₦" + value.toLocaleString("en-NG",{minimumFractionDigits:2,maximumFractionDigits:2});
+}
 
-  window.v12EnableNotifications = async function () {
-    if (!("Notification" in window)) {
-      alert("Notifications are not supported by this browser.");
-      return;
-    }
+function refreshDashboard() {
+  const receivedUSD = amount("USD","Received");
+  const receivedNGN = amount("NGN","Received");
+  const pendingUSD = amount("USD","Pending");
+  const withdrawnUSD = amount("USD","Withdrawn");
+  const withdrawnNGN = amount("NGN","Withdrawn");
 
-    const permission = await Notification.requestPermission();
+  document.getElementById("homeUSD").textContent = formatMoney(receivedUSD,"USD");
+  document.getElementById("homeNGN").textContent = formatMoney(receivedNGN,"NGN");
+  document.getElementById("homePending").textContent = formatMoney(pendingUSD,"USD");
+  document.getElementById("homeApplications").textContent = applications.length;
+  document.getElementById("homeReceived").textContent = formatMoney(receivedUSD,"USD");
+  document.getElementById("homeWithdrawals").textContent = formatMoney(withdrawnUSD,"USD") + " / " + formatMoney(withdrawnNGN,"NGN");
+  document.getElementById("homeAvailable").textContent = formatMoney(receivedUSD,"USD") + " / " + formatMoney(receivedNGN,"NGN");
 
-    if (permission === "granted") {
-      alert("Notifications enabled!");
-    } else {
-      alert("Notifications were not enabled. You can still monitor opportunities on the dashboard.");
-    }
-  };
+  document.getElementById("walletUSD").textContent = formatMoney(receivedUSD,"USD");
+  document.getElementById("walletNGN").textContent = formatMoney(receivedNGN,"NGN");
+  document.getElementById("walletPending").textContent = formatMoney(pendingUSD,"USD");
+  document.getElementById("walletWithdrawn").textContent = formatMoney(withdrawnUSD,"USD");
 
-  window.v12Scan = async function () {
-    if (scanning) return;
+  document.getElementById("workTotal").textContent = applications.length;
+  document.getElementById("workPending").textContent = applications.filter(a => a.status === "Pending").length;
 
-    scanning = true;
-    document.getElementById("v12Status").textContent = "🔄 Scanning for opportunities...";
+  renderApplications();
+  renderPayments();
+  renderMonitor();
+}
 
-    try {
-      const response = await fetch(API, { cache: "no-store" });
+function addApplication() {
+  const title = document.getElementById("appTitle").value.trim();
+  const company = document.getElementById("appCompany").value.trim();
 
-      if (!response.ok) {
-        throw new Error("Opportunity feed returned HTTP " + response.status);
-      }
+  if (!title || !company) return alert("Enter the job title and company.");
 
-      const data = await response.json();
-      const opportunities = getList(data);
-
-      if (!opportunities.length) {
-        throw new Error("No readable opportunity list was found in the feed.");
-      }
-
-      const discovered = [];
-
-      opportunities.forEach(item => {
-        const id = getId(item);
-
-        if (!seen.has(id)) {
-          seen.add(id);
-          discovered.push(item);
-        }
-      });
-
-      if (discovered.length) {
-        newItems = [...discovered.map(item => ({
-          ...item,
-          detectedAt: new Date().toISOString()
-        })), ...newItems].slice(0, 100);
-
-        if ("Notification" in window && Notification.permission === "granted") {
-          new Notification("Money Engine: New Opportunities", {
-            body: discovered.length + " new listing(s) detected."
-          });
-        }
-      }
-
-      save();
-      render();
-
-      document.getElementById("v12Status").textContent =
-        "🟢 Monitoring active — feed scanned successfully.";
-
-      document.getElementById("v12LastScan").textContent =
-        "Last scan: " + new Date().toLocaleString();
-
-    } catch (error) {
-      document.getElementById("v12Status").textContent =
-        "⚠️ Scan failed: " + error.message;
-    } finally {
-      scanning = false;
-    }
-  };
-
-  function startMonitoring() {
-    if (timer) clearInterval(timer);
-
-    timer = setInterval(() => {
-      if (document.visibilityState === "visible") {
-        v12Scan();
-      }
-    }, INTERVAL);
-  }
-
-  document.addEventListener("visibilitychange", () => {
-    if (document.visibilityState === "visible") {
-      document.getElementById("v12NextScan").textContent =
-        "Automatic scan: Every 5 minutes while dashboard is open.";
-    }
+  applications.unshift({
+    id:Date.now().toString(),
+    title,
+    company,
+    payment:document.getElementById("appPayment").value,
+    link:document.getElementById("appLink").value,
+    status:document.getElementById("appStatus").value,
+    notes:document.getElementById("appNotes").value,
+    created:new Date().toISOString()
   });
 
-  render();
-  v12Scan();
-  startMonitoring();
+  saveAll();
+  document.getElementById("appTitle").value = "";
+  document.getElementById("appCompany").value = "";
+  document.getElementById("appPayment").value = "";
+  document.getElementById("appLink").value = "";
+  document.getElementById("appNotes").value = "";
+  refreshDashboard();
+  alert("Application saved.");
+}
 
-})();
+function renderApplications() {
+  const box = document.getElementById("applicationHistory");
+
+  if (!applications.length) {
+    box.innerHTML = '<p class="muted">No applications recorded.</p>';
+    return;
+  }
+
+  box.innerHTML = applications.map(a => `
+    <div class="item">
+      <h4>${escapeHTML(a.title)}</h4>
+      <p>${escapeHTML(a.company)}</p>
+      <span class="badge">${escapeHTML(a.status)}</span>
+      <p>${escapeHTML(a.payment || "Payment not specified")}</p>
+      ${a.link ? `<a href="${escapeHTML(a.link)}" target="_blank" rel="noopener noreferrer">Open Listing</a>` : ""}
+      <br><br>
+      <select onchange="updateApplication('${escapeHTML(a.id)}',this.value)">
+        ${["Not Applied","Applied","Pending","Accepted","Rejected"].map(s => `<option ${a.status===s?"selected":""}>${s}</option>`).join("")}
+      </select>
+      <button class="danger" onclick="deleteApplication('${escapeHTML(a.id)}')">Delete</button>
+    </div>
+  `).join("");
+}
+
+function updateApplication(id,status) {
+  const item = applications.find(a => String(a.id) === String(id));
+  if (!item) return;
+  item.status = status;
+  saveAll();
+  refreshDashboard();
+}
+
+function deleteApplication(id) {
+  if (!confirm("Delete this application?")) return;
+  applications = applications.filter(a => String(a.id) !== String(id));
+  saveAll();
+  refreshDashboard();
+}
+
+function addPayment() {
+  const title = document.getElementById("payTitle").value.trim();
+  const company = document.getElementById("payCompany").value.trim();
+  const amountValue = Number(document.getElementById("payAmount").value);
+  const date = document.getElementById("payDate").value;
+
+  if (!title || !company || !date || !Number.isFinite(amountValue) || amountValue <= 0) {
+    return alert("Enter a title, company, valid amount and date.");
+  }
+
+  payments.unshift({
+    id:Date.now().toString(),
+    title,
+    company,
+    amount:amountValue,
+    currency:document.getElementById("payCurrency").value,
+    status:document.getElementById("payStatus").value,
+    date
+  });
+
+  saveAll();
+  document.getElementById("payTitle").value = "";
+  document.getElementById("payCompany").value = "";
+  document.getElementById("payAmount").value = "";
+  refreshDashboard();
+  alert("Transaction saved.");
+}
+
+function renderPayments() {
+  const box = document.getElementById("paymentHistory");
+
+  if (!payments.length) {
+    box.innerHTML = '<p class="muted">No transactions recorded.</p>';
+    return;
+  }
+
+  box.innerHTML = payments.map(p => `
+    <div class="item">
+      <h4>${escapeHTML(p.title)}</h4>
+      <p>${escapeHTML(p.company)}</p>
+      <div class="metric">${formatMoney(Number(p.amount),p.currency)}</div>
+      <p>Status: <strong>${escapeHTML(p.status)}</strong></p>
+      <p>Date: ${escapeHTML(p.date)}</p>
+      <select onchange="updatePayment('${escapeHTML(p.id)}',this.value)">
+        <option value="Pending" ${p.status==="Pending"?"selected":""}>Pending</option>
+        <option value="Received" ${p.status==="Received"?"selected":""}>Received</option>
+        <option value="Withdrawn" ${p.status==="Withdrawn"?"selected":""}>Withdrawn</option>
+      </select>
+      <button class="danger" onclick="deletePayment('${escapeHTML(p.id)}')">Delete</button>
+    </div>
+  `).join("");
+}
+
+function updatePayment(id,status) {
+  const item = payments.find(p => String(p.id) === String(id));
+  if (!item) return;
+  item.status = status;
+  saveAll();
+  refreshDashboard();
+}
+
+function deletePayment(id) {
+  if (!confirm("Delete this transaction?")) return;
+  payments = payments.filter(p => String(p.id) !== String(id));
+  saveAll();
+  refreshDashboard();
+}
+
+function downloadJSON(filename,data) {
+  const blob = new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = filename;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url),1000);
+}
+
+function exportApplications() {
+  downloadJSON("Money-Engine-Applications.json",applications);
+}
+
+function exportPayments() {
+  downloadJSON("Money-Engine-Payments.json",payments);
+}
+
+function getList(data) {
+  if (Array.isArray(data)) return data;
+  return data.opportunities || data.results || data.jobs || data.data || [];
+}
+
+function renderListings(boxId,items) {
+  const box = document.getElementById(boxId);
+
+  if (!items.length) {
+    box.innerHTML = '<p class="muted">No listings available at the moment.</p>';
+    return;
+  }
+
+  box.innerHTML = items.map(item => {
+    const title = item.title || item.position || item.name || "Opportunity";
+    const company = item.company || item.platform || "Company not specified";
+    const url = item.url || item.link || item.apply_url || "";
+
+    return `
+      <div class="item">
+        <h4>${escapeHTML(title)}</h4>
+        <p>${escapeHTML(company)}</p>
+        <p>${escapeHTML(item.location || "Location not specified")}</p>
+        <p>${escapeHTML(item.salary || item.payment || "Payment not specified")}</p>
+        ${url ? `<a href="${escapeHTML(url)}" target="_blank" rel="noopener noreferrer">View Opportunity ↗</a>` : ""}
+        <br><br>
+        <button class="secondary" onclick='saveListing(${JSON.stringify({
+          title,company,url,
+          payment:item.salary || item.payment || ""
+        }).replace(/'/g,"&#39;")})'>Save to My Work</button>
+      </div>
+    `;
+  }).join("");
+}
+
+window.saveListing = function(item) {
+  applications.unshift({
+    id:Date.now().toString(),
+    title:item.title,
+    company:item.company,
+    payment:item.payment,
+    link:item.url,
+    status:"Not Applied",
+    notes:"Saved from Money Engine.",
+    created:new Date().toISOString()
+  });
+
+  saveAll();
+  refreshDashboard();
+  alert("Opportunity saved to My Work.");
+};
+
+async function loadOpportunities() {
+  document.getElementById("jobResults").textContent = "Loading...";
+  document.getElementById("testingResults").textContent = "Loading...";
+  document.getElementById("researchResults").textContent = "Loading...";
+  document.getElementById("freelanceResults").textContent = "Loading...";
+
+  try {
+    const endpoints = ["opportunities","testing","research","freelance"];
+
+    const responses = await Promise.all(
+      endpoints.map(async endpoint => {
+        const response = await fetch(API + "/" + endpoint,{cache:"no-store"});
+        if (!response.ok) throw new Error(endpoint + " returned HTTP " + response.status);
+        return response.json();
+      })
+    );
+
+    renderListings("jobResults",getList(responses[0]));
+    renderListings("testingResults",getList(responses[1]));
+    renderListings("researchResults",getList(responses[2]));
+    renderListings("freelanceResults",getList(responses[3]));
+
+  } catch(error) {
+    document.getElementById("jobResults").textContent = "Unable to load listings: " + error.message;
+  }
+}
+
+async function analyseOpportunity() {
+  const description = document.getElementById("aiDescription").value.trim();
+
+  if (!description) return alert("Paste an opportunity description first.");
+
+  const result = document.getElementById("aiResult");
+  result.textContent = "AI is analysing this opportunity...";
+
+  const payload = {
+    title:document.getElementById("aiTitle").value,
+    company:document.getElementById("aiCompany").value,
+    location:document.getElementById("aiLocation").value,
+    salary:document.getElementById("aiSalary").value,
+    url:document.getElementById("aiURL").value,
+    description
+  };
+
+  try {
+    const response = await fetch(API + "/analyze",{
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify(payload)
+    });
+
+    if (!response.ok) throw new Error("AI service returned HTTP " + response.status);
+
+    const data = await response.json();
+    result.textContent = data.analysis || data.result?.analysis || JSON.stringify(data,null,2);
+
+  } catch(error) {
+    result.textContent = "Analysis failed: " + error.message;
+  }
+}
+
+function renderMonitor() {
+  document.getElementById("monitorNew").textContent = newItems.length;
+  document.getElementById("monitorTotal").textContent = seen.size;
+
+  const box = document.getElementById("monitorResults");
+
+  if (!newItems.length) {
+    box.innerHTML = '<p class="muted">No new opportunities detected yet.</p>';
+    return;
+  }
+
+  box.innerHTML = newItems.slice(0,30).map(item => `
+    <div class="item">
+      <h4>${escapeHTML(item.title || item.position || "Opportunity")}</h4>
+      <p>${escapeHTML(item.company || "Company not specified")}</p>
+      <p>${escapeHTML(item.salary || "Payment not specified")}</p>
+      ${item.url ? `<a href="${escapeHTML(item.url)}" target="_blank" rel="noopener noreferrer">Open Listing</a>` : ""}
+    </div>
+  `).join("");
+}
+
+async function scanOpportunities() {
+  const status = document.getElementById("monitorStatus");
+  status.textContent = "Scanning...";
+
+  try {
+    const response = await fetch(API + "/opportunities",{cache:"no-store"});
+    if (!response.ok) throw new Error("Feed returned HTTP " + response.status);
+
+    const items = getList(await response.json());
+    if (!items.length) throw new Error("No readable listings found.");
+
+    let discovered = 0;
+
+    items.forEach(item => {
+      const id = String(item.id || item.url || item.link || (item.company || "") + "|" + (item.title || item.position || ""));
+
+      if (!seen.has(id)) {
+        seen.add(id);
+        newItems.unshift({
+          ...item,
+          detectedAt:new Date().toISOString()
+        });
+        discovered++;
+      }
+    });
+
+    newItems = newItems.slice(0,100);
+    saveAll();
+    renderMonitor();
+
+    status.textContent = "🟢 Scan completed successfully. " + discovered + " new listings detected.";
+    document.getElementById("monitorLast").textContent = "Last scan: " + new Date().toLocaleString();
+
+    if (discovered && "Notification" in window && Notification.permission === "granted") {
+      new Notification("Money Engine",{body:discovered + " new opportunities detected."});
+    }
+
+  } catch(error) {
+    status.textContent = "⚠️ " + error.message;
+  }
+}
+
+async function enableNotifications() {
+  if (!("Notification" in window)) {
+    alert("Notifications are not supported in this browser.");
+    return;
+  }
+
+  const permission = await Notification.requestPermission();
+  alert("Notification permission: " + permission);
+}
+
+let monitorTimer;
+
+function startMonitoring() {
+  if (monitorTimer) clearInterval(monitorTimer);
+
+  monitorTimer = setInterval(() => {
+    if (document.visibilityState === "visible") {
+      scanOpportunities();
+    }
+  },300000);
+}
+
+refreshDashboard();
+renderMonitor();
+loadOpportunities();
+scanOpportunities();
+startMonitoring();
+
 </script>
-<!-- END MONEY ENGINE V12.0 -->
 </body>
 </html>
